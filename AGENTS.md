@@ -65,5 +65,5 @@ Release only when the maintainer asks:
 1. On `dev`, choose the type from the entries under `## Unreleased`. If there are none, write one that says there is nothing to do in the projects, and use patch.
 2. Rename `## Unreleased` to `## <version> (<YYYY-MM-DD>)`, run `npm version <version> --no-git-tag-version` and `npm run verify`, and commit as `chore: release <version>`.
 3. Run `git fetch origin` and `node scripts/check-version.mjs origin/main`, the same check that GitHub runs.
-4. Push `dev` and open the pull request: `gh pr create --base main --head dev`. Leave the merge to the maintainer, always with a merge commit, so that the two branches do not diverge.
-5. After the merge, a workflow creates the tag `v<version>`. Run `git fetch --tags origin` and `git merge origin/main` on `dev`.
+4. Push `dev` and open the pull request: `gh pr create --base main --head dev --title "Release <version>" --body "<changelog entry>"`. Leave the merge to the maintainer, always with a merge commit, so that the two branches do not diverge. While the pull request is open, push to `dev` only to fix it, because each push changes what will be released.
+5. After the merge, the Tag workflow creates the tag `v<version>`. Wait for it, run `git fetch --tags origin` and confirm that the tag points to `origin/main`. Without it, projects keep receiving the previous version. Then run `git merge origin/main` on `dev`.
