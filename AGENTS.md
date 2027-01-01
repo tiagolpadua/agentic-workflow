@@ -8,7 +8,7 @@ This repository gathers practices for working with AI agents. The content is onl
 
 ```bash
 npm install       # Installs the tools and the Git hooks
-npm run lint      # Checks the formatting of every Markdown file
+npm run lint      # Checks the formatting and the local links of every Markdown file
 npm run lint:fix  # Fixes what can be fixed automatically
 npm run verify    # Everything; for now, the same as lint
 ```
@@ -28,6 +28,8 @@ The lint rules are in `.markdownlint.jsonc`, and the files to check in `.markdow
 - `practices/`: the reason for each rule and the setup it depends on.
 - `apply.md`: the procedure for bringing the practices to a project.
 - `update.md`: the procedure for bringing changes to a project that already uses them.
+- `CHANGELOG.md`: the changes that affect the projects, read by `update.md`.
+- `REVIEW.md`: pending items about this repository.
 
 ## Conventions
 
@@ -35,5 +37,7 @@ The lint rules are in `.markdownlint.jsonc`, and the files to check in `.markdow
 - When you change a rule in `templates/AGENTS.template.md`, update the matching practice, and vice versa.
 - Templates must not contain names, paths or commands from a specific project. Use placeholders in the form `<description>`.
 - Projects record the commit they adopted. Do not rewrite history that has been published or applied, and explain the reason for each change in the commit message.
-- Record only practices already used in a project, not untested ideas.
-- When you create, rename or remove a file, update the table in `README.md` and check the links.
+- Record only practices already tried in a project or decided by the maintainer, not untested ideas.
+- When a change affects the projects, add an entry to `CHANGELOG.md` with what to do in them. Leave out formatting and wording changes.
+- Commit directly to `main`, using Conventional Commits. This repository is exempt from worktrees, the integration branch and CI, because it only has documentation and nothing is deployed.
+- When you create, rename or remove a file, update the table in `README.md`.

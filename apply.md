@@ -1,42 +1,59 @@
 # Apply to a project
 
-For a new or existing project that does not record an `agentic-workflow` version yet. If it does, follow [update.md](update.md).
+For a new or existing project whose `AGENTS.md` has no "Agentic workflow" section yet. If it does, follow [update.md](update.md).
 
 ## Procedure for the agent
 
 In the commands below, `<path>` is the `agentic-workflow` folder.
 
-1. **Examine the project:** `AGENTS.md`, `CLAUDE.md` and other agent instructions, commands, hooks, CI, `.gitignore` and branches.
-2. **Compare** it with [templates/AGENTS.template.md](templates/AGENTS.template.md) and the [practices](practices/).
-3. **Present the differences** (what already exists, what is missing and what conflicts) and wait for approval. A rule of the project's own prevails, unless the user decides to replace it.
-4. **Write `AGENTS.md`:**
+### Propose
+
+1. **Check the source:** run `git -C <path> status --short`. If there are uncommitted changes, tell the user, because the version record will not include them.
+2. **Examine the project:** `AGENTS.md`, `CLAUDE.md` and other agent instructions, commands, hooks, CI, `.gitignore`, branches, worktrees and remotes.
+3. **Compare** it with [templates/AGENTS.template.md](templates/AGENTS.template.md) and the [practices](practices/).
+4. **Present the differences** (what already exists, what is missing and what conflicts) and wait for approval. A rule of the project's own prevails, unless the user decides to replace it. Until then, do not change any file.
+
+### Prepare
+
+The alignment follows the light track, in its own worktree, so it does not interfere with work in progress.
+
+1. If the repository has no commits, ask the user to approve the first one. Branches and worktrees need it.
+2. Create the integration branch if it does not exist. It is `dev` unless the user prefers another.
+3. In the integration branch, add `.worktrees/` and `.claude/worktrees/` to `.gitignore` and commit. If the main checkout is on another branch or has local changes, stop and ask.
+4. Create the worktree: `git worktree add .worktrees/align-practices -b chore/align-practices <integration branch>`. If the session is already in a worktree, stay in it and run `git merge <integration branch>`.
+
+### Apply
+
+1. **Write `AGENTS.md`:**
    - fill in the placeholders with what the project really has, and remove the sections that do not apply;
    - replace `<integration branch>` with the chosen branch. If it is `main`, remove the "Production" section;
    - do not describe a hook, command or CI that does not exist;
    - in an existing file, preserve the project-specific content.
-5. **Unify the instructions:** if `CLAUDE.md` has content of its own, move it to `AGENTS.md` before replacing it with the content of [templates/CLAUDE.template.md](templates/CLAUDE.template.md).
-6. **Set up what the rules require**, as approved in step 3:
-   - a single verification command, also used by CI, which runs only on pull requests to `main`;
-   - a light pre-commit hook and a full pre-push hook;
-   - the `docs/superpowers/specs/archived/` and `docs/superpowers/plans/archived/` folders, each with a `.gitkeep`;
-   - `.worktrees/` and `.claude/worktrees/` in `.gitignore`, and ignored by lint, tests and formatting;
-   - the integration branch, which is `dev` unless the user prefers another.
-7. **Record the version** on the last line of `AGENTS.md`, using the output of `git -C <path> rev-parse --short HEAD`. If `agentic-workflow` has uncommitted changes, tell the user first.
-8. **Check** the list below and report what is still pending.
+2. **Unify the instructions:** if `CLAUDE.md` has content of its own, move it to `AGENTS.md` before replacing it with the content of [templates/CLAUDE.template.md](templates/CLAUDE.template.md). If it is a symbolic link to `AGENTS.md`, keep it.
+3. **Set up what the rules require**, as approved. The reasons and details are in the [practices](practices/).
+4. **Record the version and the deviations** in the "Agentic workflow" section. The version is the output of `git -C <path> rev-parse --short HEAD`.
+5. **Go through the checklist** below.
+6. **Integrate** as described in the project's new `AGENTS.md`, and report the deviations and what is still pending.
 
 ## Checklist
 
-- [ ] `AGENTS.md` has no unfilled template placeholders (the `<name>` and `<branch>` in the "Worktrees and integration" section stay)
-- [ ] `CLAUDE.md` contains only `@AGENTS.md`
+An item that applies but was declined by the user goes to the deviations, with the reason.
+
+### Essential
+
+- [ ] `AGENTS.md` has no unfilled template placeholders (the `<name>` and `<branch>` in "Worktrees and integration" stay) and at most 200 lines
+- [ ] `CLAUDE.md` contains only `@AGENTS.md`, or is a symbolic link to `AGENTS.md`
 - [ ] The documented commands were run and work
-- [ ] The Superpowers skills are available in the agent
-- [ ] Pre-commit is light and only looks at staged files; pre-push runs the full verification
-- [ ] Both hooks were triggered and work
-- [ ] Both `archived/` folders exist and are tracked by Git
-- [ ] No plan or spec that is already implemented is outside `archived/`
-- [ ] The verification command is the same in `AGENTS.md`, pre-push and CI
-- [ ] CI runs on pull requests to `main`, and not on pushes to the integration branch
-- [ ] `git check-ignore .worktrees/ .claude/worktrees/` confirms that both folders are ignored
-- [ ] Lint, tests and formatting ignore both folders
+- [ ] A single verification command checks everything
+- [ ] The verification was [proven to fail](practices/verification.md#prove-that-it-fails) when something is broken
 - [ ] The integration branch exists locally
-- [ ] The last line of `AGENTS.md` records the `agentic-workflow` commit
+- [ ] `git check-ignore .worktrees/ .claude/worktrees/` confirms that both folders are ignored
+- [ ] The version and the deviations are recorded
+
+### If it applies
+
+- [ ] The project has code or documents that tools can check: light pre-commit on staged files and full pre-push, both triggered and working
+- [ ] The project has lint, tests or formatting: they ignore both worktree folders
+- [ ] The project has a remote and deployments: CI runs the verification on pull requests to `main`, and not on pushes to the integration branch
+- [ ] The project uses the full track: the Superpowers skills are available, both `archived/` folders are tracked by Git, and no implemented plan or spec is outside them
+- [ ] The project uses secrets: `.env` files are ignored by Git

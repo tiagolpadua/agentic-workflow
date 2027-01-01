@@ -39,6 +39,19 @@ In the Husky hooks:
 
 In CI, after installing the dependencies, the verification step is just `npm run verify`.
 
+## Prove that it fails
+
+A verification that never fails looks the same as one that passes. In a shell script, for example, `if <test command> | tail -20` reports the result of `tail`, and hides failing tests unless the script uses `set -o pipefail`.
+
+When adopting the verification or changing how it runs, break a test on purpose and confirm that both refuse it:
+
+```bash
+<verify command>; echo "exit code: $?"
+git hook run pre-push; echo "exit code: $?"
+```
+
+Both exit codes must be different from zero. Then undo the change, and confirm that both are zero.
+
 ## Watch out for
 
 - Do not bypass the hooks with `--no-verify`. If a hook fails, fix the cause.

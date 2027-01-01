@@ -1,13 +1,15 @@
 # Plans and specs
 
-## Rule
+The archiving rule is in the "Plans and specs" section of the [template](../templates/AGENTS.template.md). This page explains the reason and the setup.
+
+## Documents
 
 | Document | In progress | Completed |
 | --- | --- | --- |
 | Spec: what to do and why | `docs/superpowers/specs/` | `docs/superpowers/specs/archived/` |
 | Plan: how to do it, in steps | `docs/superpowers/plans/` | `docs/superpowers/plans/archived/` |
 
-Only the full track has a spec and a plan, see [superpowers.md](superpowers.md). Finishing that work includes moving both to `archived/`. It is not done until they are there.
+Only the full track has a spec and a plan, see [superpowers.md](superpowers.md).
 
 ## Why
 
@@ -22,17 +24,12 @@ mkdir -p docs/superpowers/{specs,plans}/archived
 touch docs/superpowers/{specs,plans}/archived/.gitkeep
 ```
 
-## When to commit and archive
+## Why in this order
 
-1. **Before creating the worktree,** commit the spec and the plan to the integration branch. A new worktree only contains committed files. If the session is already in a worktree, commit them there.
-2. **After the implementation and before the final verification,** archive both in the worktree and commit. The code and the archiving are then verified and integrated together.
+- **Committed before the worktree is created,** because a new worktree only contains committed files.
+- **Archived before the final verification,** so that the code and the archiving are verified and integrated together.
 
-```bash
-git mv docs/superpowers/specs/<spec>.md docs/superpowers/specs/archived/
-git mv docs/superpowers/plans/<plan>.md docs/superpowers/plans/archived/
-```
-
-Check the code, not just the ticked boxes in the plan. If anything is left over, the plan stays open.
+When archiving, check the code, not just the ticked boxes in the plan.
 
 ## Names
 

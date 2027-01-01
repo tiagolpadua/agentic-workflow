@@ -48,6 +48,21 @@ Git hooks, which must never be bypassed with `--no-verify`:
 
 - **<Test type> (<tool>, `<path>`):** <what it covers>
 
+## Limits
+
+- **Without asking:** commit in the task's branch, and integrate finished work as described in "Worktrees and integration".
+- **Only when the user asks:** push, open a pull request or deploy.
+- **Ask first, even if the task seems to require it:**
+  - running migrations, or deleting or changing data, outside the local development environment;
+  - creating or changing credentials or `.env` files;
+  - adding a dependency or service that is not in the approved plan;
+  - any action with an effect outside this machine, such as sending messages, using paid resources or changing cloud settings.
+- **Never:** commit secrets, or show them in logs and replies.
+
+## Commits
+
+Use Conventional Commits, in <language>: `feat:`, `fix:`, `docs:`, `refactor:`, `test:` and `chore:`. Example: `fix: keep the country code when pasting a number`.
+
 ## Choosing the track
 
 Choose by risk, not only by size. When in doubt, use the full track.
@@ -96,4 +111,9 @@ The integration choice is already made: do not show the menu of `superpowers:fin
 
 While the pull request is open, push to `<integration branch>` only to fix it, because each push runs CI again and changes what will be deployed.
 
-<!-- agentic-workflow: <commit> -->
+## Agentic workflow
+
+This project follows the practices of the `agentic-workflow` repository. When a rule in this file differs from them on purpose, it is listed here.
+
+- Version: `<commit>`
+- Deviations: <none, or a list with the reason for each one>

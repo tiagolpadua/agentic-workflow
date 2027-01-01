@@ -4,34 +4,37 @@ Projects are updated on demand: a change in this repository only reaches a proje
 
 ## Version record
 
-The last line of each project's `AGENTS.md` holds the `agentic-workflow` commit that was applied:
+The last section of each project's `AGENTS.md` holds the `agentic-workflow` commit that was evaluated and what the project does differently on purpose:
 
-```html
-<!-- agentic-workflow: <commit> -->
+```markdown
+## Agentic workflow
+
+- Version: `<commit>`
+- Deviations:
+  - no CI, because the project has no remote
 ```
 
-It lets the agent tell what changed here from what the project customized.
+It is a visible section, and not an HTML comment, because some agents remove comments before reading the file.
 
 ## Procedure for the agent
 
 In the commands below, `<path>` is the `agentic-workflow` folder.
 
 1. **Read the record** in the project's `AGENTS.md`. If there is none, or the commit no longer exists, follow [apply.md](apply.md).
-2. **Check that `agentic-workflow` has no uncommitted changes:** `git -C <path> status --short`. If it does, tell the user, because those changes are not part of any commit.
-3. **See what changed** since the recorded version:
-   - reasons: `git -C <path> log <commit>..HEAD -- templates practices`
-   - content: `git -C <path> diff <commit>..HEAD -- templates practices`
+2. **Check the source:** run `git -C <path> status --short`. If there are uncommitted changes, tell the user, because they are not part of any version.
+3. **Read the new entries** of the [changelog](CHANGELOG.md): `git -C <path> diff <commit>..HEAD -- CHANGELOG.md`
 
-   If nothing changed, say that the project is up to date and stop.
-4. **Classify each change:**
+   If there are none, say that the project is up to date and stop.
+4. **Classify each entry.** To see the exact text of a rule, use `git -C <path> diff <commit>..HEAD -- templates`.
 
    | Situation in the project | What to propose |
    | --- | --- |
-   | The rule matches the old template | Apply the change |
-   | The rule was customized | Show both versions and ask |
-   | The rule was removed or does not apply | Leave it out and say so |
+   | The rule is as it was in the old version | Apply the change |
+   | The entry touches a recorded deviation | Keep the deviation, and ask only if its reason is no longer valid |
+   | The rule is different, with no recorded deviation | Show both versions and ask |
+   | It does not apply | Leave it out and say so |
 
 5. **Present the proposal** and wait for approval.
-6. **Apply** what was approved, including hooks, CI and any other setup the practice requires.
-7. **Update the record** with the output of `git -C <path> rev-parse --short HEAD`, even if some changes were declined. It marks how far the changes have been evaluated.
-8. **Check** the list in [apply.md](apply.md#checklist) and report the declined changes.
+6. **Apply** what was approved, including the setup, following the light track of the project's `AGENTS.md`. If the verification changed, [prove that it fails](practices/verification.md#prove-that-it-fails) again.
+7. **Update the record** with the output of `git -C <path> rev-parse --short HEAD`, and add what was declined to the deviations, with the reason.
+8. **Go through the checklist** in [apply.md](apply.md#checklist), integrate, and report the result.
