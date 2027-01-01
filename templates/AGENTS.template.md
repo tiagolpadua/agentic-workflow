@@ -119,5 +119,5 @@ While the pull request is open, push to `<integration branch>` only to fix it, b
 
 This project follows the practices of the `agentic-workflow` repository. When a rule in this file differs from them on purpose, it is listed here.
 
-- Version: `<commit>`
+- Version: <version>
 - Deviations: <none, or a list with the reason for each one>

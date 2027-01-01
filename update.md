@@ -4,12 +4,12 @@ Projects are updated on demand: a change in this repository only reaches a proje
 
 ## Version record
 
-The last section of each project's `AGENTS.md` holds the `agentic-workflow` commit that was evaluated and what the project does differently on purpose:
+The last section of each project's `AGENTS.md` holds the `agentic-workflow` version that was evaluated and what the project does differently on purpose:
 
 ```markdown
 ## Agentic workflow
 
-- Version: `<commit>`
+- Version: 1.1.0
 - Deviations:
   - no CI, because the project has no remote
 ```
@@ -18,14 +18,16 @@ It is a visible section, and not an HTML comment, because some agents remove com
 
 ## Procedure for the agent
 
-In the commands below, `<path>` is the `agentic-workflow` folder.
+`<path>` is the `agentic-workflow` folder, `<latest>` is the tag of its latest version and `<source>` is the temporary folder with a copy of that version. See [Get the published version](README.md#get-the-published-version).
 
-1. **Read the record** in the project's `AGENTS.md`. If there is none, or the commit no longer exists, follow [apply.md](apply.md).
-2. **Check the source:** run `git -C <path> status --short`. If there are uncommitted changes, tell the user, because they are not part of any version.
-3. **Read the new entries** of the [changelog](CHANGELOG.md): `git -C <path> diff <commit>..HEAD -- CHANGELOG.md`
+1. **Read the record** in the project's `AGENTS.md`. It has a version or, in projects aligned before the versions existed, a commit. Below, `<old>` is the tag of that version, such as `v1.0.0`, or that commit. If there is no record, or `<old>` does not exist in `<path>`, follow [apply.md](apply.md).
+2. **Check the source:** confirm that you are reading this file from `<source>`, and not from `<path>`, which may have unpublished work.
+3. **Read the new entries** of the [changelog](CHANGELOG.md):
+   - If the record has a version, they are the ones above that version.
+   - If it has a commit, run `git -C <path> diff <old>..<latest> -- CHANGELOG.md`, and ignore text that only moved or got another heading.
 
-   If there are none, say that the project is up to date and stop.
-4. **Classify each entry.** To see the exact text of a rule, use `git -C <path> diff <commit>..HEAD -- templates`.
+   If there are none, say that the project is up to date and stop. If the record has a commit, first propose replacing it with the version.
+4. **Classify each entry.** To see the exact text of a rule, use `git -C <path> diff <old>..<latest> -- templates`.
 
    | Situation in the project | What to propose |
    | --- | --- |
@@ -36,5 +38,5 @@ In the commands below, `<path>` is the `agentic-workflow` folder.
 
 5. **Present the proposal** and wait for approval.
 6. **Apply** what was approved, including the setup, following the light track of the project's `AGENTS.md`. If the verification changed, [prove that it fails](practices/verification.md#prove-that-it-fails) again.
-7. **Update the record** with the output of `git -C <path> rev-parse --short HEAD`, and add what was declined to the deviations, with the reason.
+7. **Update the record** with `<latest>` without the `v`, and add what was declined to the deviations, with the reason.
 8. **Go through the checklist** in [apply.md](apply.md#checklist), integrate, and report the result.

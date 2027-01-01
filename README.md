@@ -39,12 +39,35 @@ The same request works the first time and every time after that.
 
 ## If you are an agent asked to align a project
 
-The project to change is the one you were opened in, not this repository. Look for the "Agentic workflow" section in the project's `AGENTS.md`:
+The project to change is the one you were opened in, not this repository.
+
+### Get the published version
+
+Projects only receive published versions, and the branch checked out in this repository may have unpublished work. So get a copy of the latest version first:
+
+```bash
+git -C <path> fetch --tags origin
+git -C <path> tag --list 'v*' --sort=-v:refname  # The first line is <latest>
+mkdir -p <source>
+git -C <path> archive <latest> | tar -x -C <source>
+```
+
+- `<path>` is the `agentic-workflow` folder.
+- `<latest>` is the tag of the latest version, such as `v1.1.0`.
+- `<source>` is a new temporary folder, outside both repositories.
+
+If the fetch fails, use the tags that exist locally and tell the user that there may be a newer version. If there are no tags, stop and tell the user.
+
+From here on, read every file from `<source>`, including `apply.md` and `update.md`.
+
+### Choose the procedure
+
+Look for the "Agentic workflow" section in the project's `AGENTS.md`:
 
 | Situation | Follow |
 | --- | --- |
 | The section is missing, or there is no `AGENTS.md` | [apply.md](apply.md) |
-| The section has a version | [update.md](update.md) |
+| The section has a version or a commit | [update.md](update.md) |
 
 In both cases, show what you intend to change and wait for approval before changing any file.
 
