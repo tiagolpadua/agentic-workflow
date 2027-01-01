@@ -6,6 +6,14 @@ What changed for the projects in each version, and what to do in a project that 
 - **Minor** (`1.1.0`): there is something new to apply.
 - **Major** (`2.0.0`): a rule already adopted changed or was removed.
 
+## Unreleased
+
+### Title and description in the production pull request
+
+`gh pr create` fails without a title and a description when an agent runs it, because there is no terminal to ask for them.
+
+In each project with a "Production" section in `AGENTS.md`, add to the step that opens the pull request that the command needs `--title` and `--body`, describing what will be deployed.
+
 ## 1.1.0 (2027-01-01)
 
 ### Numbered versions

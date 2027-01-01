@@ -109,7 +109,7 @@ The integration choice is already made: do not show the menu of `superpowers:fin
 
 1. Run `<verify command>` on `<integration branch>`.
 2. <How to raise the version and update the changelog, if the project does it.>
-3. Push `<integration branch>` and open the pull request: `gh pr create --base main --head <integration branch>`
+3. Push `<integration branch>` and open the pull request: `gh pr create --base main --head <integration branch>`, with `--title` and `--body` describing what will be deployed. Without them, the command fails when an agent runs it.
 4. Wait for CI to pass. Leave the merge to the user, unless they ask for it. Use a merge commit, not squash or rebase, so that the two branches do not diverge.
 5. After the merge, bring `main` back: run `git fetch origin` and `git merge origin/main` on `<integration branch>`.
 
