@@ -22,7 +22,7 @@ The hooks have different weights because commits are frequent and pushes are not
 | Pre-commit | Lint and format fixes, on staged files only | Be fast |
 | Before integrating | The full command, with the latest integration branch already merged in | Prove that the change works together with the others |
 | Pre-push | The full command | Keep broken code from being pushed |
-| CI, on pull requests to `main` | The same full command | Confirm in a clean environment before production, see [production.md](production.md) |
+| CI, on pull requests to `main`, if the project uses them | The same full command | Confirm in a clean environment before production, see [production.md](production.md) |
 
 ## How to set it up
 

@@ -16,7 +16,7 @@ The first version was extracted from the `AGENTS.md` of the `zzlink_web` project
 | [practices/tooling.md](practices/tooling.md) | What every project needs: formatter, linter, tests with minimum coverage, pinned versions, hooks |
 | [practices/plans-and-specs.md](practices/plans-and-specs.md) | Where plans and specs live, and archiving them when finished |
 | [practices/worktrees.md](practices/worktrees.md) | One worktree per task, integrated locally without a push |
-| [practices/production.md](practices/production.md) | Pull request to `main`, only to deploy to production |
+| [practices/production.md](practices/production.md) | How finished work reaches `main`: pull request or local merge |
 | [practices/limits.md](practices/limits.md) | What the agent does alone, what it asks first, and commit messages |
 | [stacks/javascript.md](stacks/javascript.md) | Suggested tools for JavaScript and TypeScript, including `.npmrc` |
 | [stacks/python.md](stacks/python.md) | Suggested tools for Python |

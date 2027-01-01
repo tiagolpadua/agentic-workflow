@@ -11,9 +11,9 @@ The rule and its steps are in the "Worktrees and integration" section of the [te
 
 ## Integration branch
 
-It is the branch where finished work comes together. The default is `dev`, and a project may use another. Use `dev` when there are deployments to production or parallel tasks. It must exist locally: `git branch dev main`.
+It is the branch where finished work comes together. The default is `dev`, and a project may use another name, but never `main`, even without deployments. It must exist locally: `git branch dev main`.
 
-A small project without deployments may integrate directly into `main`. In that case, remove the "Production" section from its `AGENTS.md`.
+From there, the work reaches `main` through a pull request or a local merge. See [Choosing the path](production.md#choosing-the-path).
 
 ## Project setup
 

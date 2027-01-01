@@ -28,7 +28,7 @@ The file is loaded in every session, so each line costs context, and a long file
 | Choosing the track | See [superpowers.md](superpowers.md) |
 | Plans and specs | See [plans-and-specs.md](plans-and-specs.md) |
 | Worktrees and integration | See [worktrees.md](worktrees.md) |
-| Production | See [production.md](production.md) |
+| Integration with `main` | See [production.md](production.md) |
 | Agentic workflow | The adopted version and the deviations, see [update.md](../update.md) |
 
 Pay special attention to what looks like a mistake but is intentional. In `zzlink_web`, for example, the file explains why a lint rule is disabled and warns against adding `x-init`, because Alpine already calls `init()` by itself. Without this, an agent tends to "fix" what is right.

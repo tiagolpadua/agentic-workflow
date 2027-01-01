@@ -55,13 +55,13 @@ Unit tests must cover at least 75% of the lines of the project's code. `<verify 
 ## Limits
 
 - **Without asking:** commit in the task's branch, and integrate finished work as described in "Worktrees and integration".
-- **Only when the user asks:** push, open a pull request or deploy.
+- **Only when the user asks:** push, open a pull request, merge into `main` or deploy.
 - **Ask first, even if the task seems to require it:**
   - running migrations, or deleting or changing data, outside the local development environment;
   - creating or changing credentials or `.env` files;
   - adding a dependency or service that is not in the approved plan;
   - any action with an effect outside this machine, such as sending messages, using paid resources or changing cloud settings.
-- **Never:** commit secrets, or show them in logs and replies.
+- **Never:** commit directly to `main`, commit secrets, or show them in logs and replies.
 
 ## Commits
 
@@ -79,7 +79,7 @@ Choose by risk, not only by size. When in doubt, use the full track.
 
 For a bug in any track, start with `superpowers:systematic-debugging`. If the Superpowers skills are not available, tell the user before continuing.
 
-The sections "Plans and specs", "Worktrees and integration" and "Production" take precedence over the defaults of the skills.
+The sections "Plans and specs", "Worktrees and integration" and "Integration with `main`" take precedence over the defaults of the skills.
 
 ## Plans and specs
 
@@ -103,9 +103,9 @@ Work in the light and full tracks happens in its own git worktree, never in the 
 
 The integration choice is already made: do not show the menu of `superpowers:finishing-a-development-branch`, do not run `git pull`, do not open a pull request and do not push. Several tasks share `<integration branch>`, and pushing after each one would waste CI credits.
 
-## Production
+## Integration with `main` (pull request)
 
-`main` is what runs in production. It only changes through a pull request from `<integration branch>`, and only when the user asks for a deployment.
+`main` is what runs in production. It only changes through a pull request from `<integration branch>`, and only when the user asks for a deployment. Merging the pull request triggers the deployment.
 
 1. Run `<verify command>` on `<integration branch>`.
 2. <How to raise the version and update the changelog, if the project does it.>
@@ -114,6 +114,16 @@ The integration choice is already made: do not show the menu of `superpowers:fin
 5. After the merge, bring `main` back: run `git fetch origin` and `git merge origin/main` on `<integration branch>`.
 
 While the pull request is open, push to `<integration branch>` only to fix it, because each push runs CI again and changes what will be deployed.
+
+## Integration with `main` (local merge)
+
+`main` only receives finished work from `<integration branch>`, through a local merge, and only when the user asks. <If a push to `main` deploys the project: The push in step 4 deploys to production, and CI does not run before it.>
+
+1. Run `<verify command>` on `<integration branch>`.
+2. <How to raise the version and update the changelog, if the project does it.>
+3. In the main checkout, without local changes, run `git switch main` and `git merge --ff-only <integration branch>`. If there is a remote, run `git fetch origin` and `git merge --ff-only origin/main` before the merge. If Git refuses any of them, go back to `<integration branch>`, stop and ask.
+4. If there is a remote, run `git push origin main <integration branch>`.
+5. Run `git switch <integration branch>`.
 
 ## Agentic workflow
 
