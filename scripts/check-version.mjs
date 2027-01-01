@@ -1,5 +1,5 @@
-// Checks that a pull request to main raises the version and describes it in the
-// changelog. Usage: node scripts/check-version.mjs <base ref>
+// Checks that a push or pull request to main raises the version and describes it
+// in the changelog. Usage: node scripts/check-version.mjs <base ref>
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 

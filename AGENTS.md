@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This repository gathers practices for working with AI agents. The content is Markdown documentation, and the only code is the script that checks the version in pull requests. npm is used just for the tools that check all this: there is no build and no application.
+This repository gathers practices for working with AI agents. The content is Markdown documentation, and the only code is the script that checks the version of each release. npm is used just for the tools that check all this: there is no build and no application.
 
 **If you were asked to align another project with this repository, follow [README.md](README.md#if-you-are-an-agent-asked-to-align-a-project).** The rest of this file is only about editing this repository.
 
@@ -19,7 +19,7 @@ Run `npm run verify` before considering a change done.
 Git hooks (Husky), which must never be bypassed with `--no-verify`:
 
 - **Pre-commit (light):** fixes and checks the staged `.md` files only.
-- **Pre-push (full):** runs `npm run verify`, and a failure blocks the push.
+- **Pre-push (full):** runs `npm run verify` and, in a push to `main`, the version check. A failure blocks the push.
 
 The lint rules are in `.markdownlint.jsonc`, and the files to check in `.markdownlint-cli2.jsonc`. `templates/.markdownlint.jsonc` has the exceptions for the placeholders.
 
@@ -33,7 +33,7 @@ The lint rules are in `.markdownlint.jsonc`, and the files to check in `.markdow
 - `CHANGELOG.md`: the changes that affect the projects, read by `update.md`.
 - `REVIEW.md`: pending items about this repository.
 - `scripts/`: the version check and its tests.
-- `.github/workflows/`: the check required in pull requests to `main`, and the version tag created after the merge.
+- `.github/workflows/`: the version tag created after each push to `main`, and the check for pull requests, which are not in use yet.
 - `docs/superpowers/`: specs and plans for changes to this repository. The ones in `archived/` are history, not instructions.
 
 ## Conventions
@@ -52,7 +52,9 @@ The lint rules are in `.markdownlint.jsonc`, and the files to check in `.markdow
 
 ## Releases
 
-Every pull request merged into `main` raises the version, and GitHub blocks the merge otherwise. The type says what the version means for a project:
+Every push to `main` raises the version, and the pre-push hook blocks it otherwise. For now, releases are merged locally, without a pull request, because the practices still change often. [REVIEW.md](REVIEW.md) has the plan to move to pull requests.
+
+The type says what the version means for a project:
 
 | Type | Meaning for a project |
 | --- | --- |
@@ -60,10 +62,10 @@ Every pull request merged into `main` raises the version, and GitHub blocks the 
 | Minor | There is something new to apply |
 | Major | A rule already adopted changed or was removed |
 
-Release only when the maintainer asks:
+Release only when the maintainer asks, which includes the merge and the push to `main`. In the main checkout:
 
 1. On `dev`, choose the type from the entries under `## Unreleased`. If there are none, write one that says there is nothing to do in the projects, and use patch.
 2. Rename `## Unreleased` to `## <version> (<YYYY-MM-DD>)`, run `npm version <version> --no-git-tag-version` and `npm run verify`, and commit as `chore: release <version>`.
-3. Run `git fetch origin` and `node scripts/check-version.mjs origin/main`, the same check that GitHub runs.
-4. Push `dev` and open the pull request: `gh pr create --base main --head dev --title "Release <version>" --body "<changelog entry>"`. Leave the merge to the maintainer, always with a merge commit, so that the two branches do not diverge. While the pull request is open, push to `dev` only to fix it, because each push changes what will be released.
-5. After the merge, the Tag workflow creates the tag `v<version>`. Wait for it, run `git fetch --tags origin` and confirm that the tag points to `origin/main`. Without it, projects keep receiving the previous version. Then run `git merge origin/main` on `dev`.
+3. Run `git fetch origin`, `git switch main`, `git merge --ff-only origin/main` and `git merge --ff-only dev`. If Git refuses, stop and ask.
+4. Run `git push origin main dev`, and then `git switch dev`.
+5. The Tag workflow creates the tag `v<version>`. Wait for it, run `git fetch --tags origin` and confirm that the tag points to `origin/main`. Without it, projects keep receiving the previous version.

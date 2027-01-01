@@ -26,7 +26,7 @@ The first version was extracted from the `AGENTS.md` of the `zzlink_web` project
 | [update.md](update.md) | How to bring changes to a project that already uses the practices |
 | [CHANGELOG.md](CHANGELOG.md) | What changed for the projects in each version, used by the updates |
 | [REVIEW.md](REVIEW.md) | Pending items and proposals about this repository |
-| [scripts/check-version.mjs](scripts/check-version.mjs) | Refuses a pull request to `main` without a new version and its changelog entry |
+| [scripts/check-version.mjs](scripts/check-version.mjs) | Refuses a push or pull request to `main` without a new version and its changelog entry |
 
 The **templates** hold the text that goes into the projects, where they lose the `.template` suffix. The **practices** explain the reason for each rule and the setup it depends on, without assuming a technology. The **stacks** suggest the tools for each one. What an agent needs in order to act must be in the template, because agents in the projects do not read the practices.
 

@@ -1,1 +1,16 @@
+# Git sends one line per pushed ref: <local ref> <local sha> <remote ref> <remote sha>
+refs=$(cat)
+
 npm run verify
+
+# The check reads the working folder, so it must match what goes to main.
+echo "$refs" | while read -r _ sha remote_ref _; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    if [ "$sha" != "$(git rev-parse HEAD)" ] || ! git diff --quiet HEAD; then
+      echo "To push to main, check it out without local changes." >&2
+      exit 1
+    fi
+    git fetch --quiet origin main
+    node scripts/check-version.mjs origin/main
+  fi
+done
