@@ -21,6 +21,7 @@ The first version was extracted from the `AGENTS.md` of the `zzlink_web` project
 | [stacks/javascript.md](stacks/javascript.md) | Suggested tools for JavaScript and TypeScript, including `.npmrc` |
 | [stacks/python.md](stacks/python.md) | Suggested tools for Python |
 | [stacks/java.md](stacks/java.md) | Suggested tools for Java |
+| [stacks/flutter.md](stacks/flutter.md) | Suggested tools for Flutter |
 | [apply.md](apply.md) | How to bring all of this to a new or existing project |
 | [update.md](update.md) | How to bring changes to a project that already uses the practices |
 | [CHANGELOG.md](CHANGELOG.md) | Changes that affect the projects, used by the updates |
