@@ -9,7 +9,8 @@
   "scripts": {
     "lint": "markdownlint-cli2",
     "lint:fix": "markdownlint-cli2 --fix",
-    "verify": "npm run lint",
+    "test": "node --test \"scripts/*.test.mjs\"",
+    "verify": "npm run lint && npm test",
     "prepare": "husky"
   },
   "lint-staged": {
