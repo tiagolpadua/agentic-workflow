@@ -38,6 +38,7 @@ Pay special attention to what looks like a mistake but is intentional. In `zzlin
 - What is easy to find by reading the code, such as a complete list of files.
 - Pending items and review results, which change quickly. In `zzlink_web`, they live in `REVIEW.md`.
 - Change history, which belongs in Git and the changelog.
+- Style rules that the formatter and the linter already check, see [tooling.md](tooling.md).
 
 ## Maintenance
 

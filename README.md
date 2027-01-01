@@ -1,6 +1,6 @@
 # agentic-workflow
 
-Practices for working with AI agents on software projects, gathered in one place so they are easy to replicate and adjust. This is a documentation repository: projects do not install anything from it.
+Practices for working with AI agents on software projects in any technology, gathered in one place so they are easy to replicate and adjust. This is a documentation repository: projects do not install anything from it.
 
 The first version was extracted from the `AGENTS.md` of the `zzlink_web` project.
 
@@ -13,16 +13,20 @@ The first version was extracted from the `AGENTS.md` of the `zzlink_web` project
 | [practices/agent-instructions.md](practices/agent-instructions.md) | What to write in `AGENTS.md` and what to leave out |
 | [practices/superpowers.md](practices/superpowers.md) | The development flow and its three tracks, guided by the Superpowers skills |
 | [practices/verification.md](practices/verification.md) | A single verification command, light pre-commit and full pre-push |
+| [practices/tooling.md](practices/tooling.md) | What every project needs: formatter, linter, tests, pinned versions, hooks |
 | [practices/plans-and-specs.md](practices/plans-and-specs.md) | Where plans and specs live, and archiving them when finished |
 | [practices/worktrees.md](practices/worktrees.md) | One worktree per task, integrated locally without a push |
 | [practices/production.md](practices/production.md) | Pull request to `main`, only to deploy to production |
 | [practices/limits.md](practices/limits.md) | What the agent does alone, what it asks first, and commit messages |
+| [stacks/javascript.md](stacks/javascript.md) | Suggested tools for JavaScript and TypeScript, including `.npmrc` |
+| [stacks/python.md](stacks/python.md) | Suggested tools for Python |
+| [stacks/java.md](stacks/java.md) | Suggested tools for Java |
 | [apply.md](apply.md) | How to bring all of this to a new or existing project |
 | [update.md](update.md) | How to bring changes to a project that already uses the practices |
 | [CHANGELOG.md](CHANGELOG.md) | Changes that affect the projects, used by the updates |
 | [REVIEW.md](REVIEW.md) | Pending items and proposals about this repository |
 
-The **templates** hold the text that goes into the projects, where they lose the `.template` suffix. The **practices** explain the reason for each rule and the setup it depends on. What an agent needs in order to act must be in the template, because agents in the projects do not read the practices.
+The **templates** hold the text that goes into the projects, where they lose the `.template` suffix. The **practices** explain the reason for each rule and the setup it depends on, without assuming a technology. The **stacks** suggest the tools for each one. What an agent needs in order to act must be in the template, because agents in the projects do not read the practices.
 
 ## How to use
 

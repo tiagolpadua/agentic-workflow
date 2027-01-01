@@ -24,40 +24,30 @@ The hooks have different weights because commits are frequent and pushes are not
 | Pre-push | The full command | Keep broken code from being pushed |
 | CI, on pull requests to `main` | The same full command | Confirm in a clean environment before production, see [production.md](production.md) |
 
-## Example: Node, as in `zzlink_web`
+## How to set it up
 
-In `package.json`:
-
-```json
-"verify": "npm run lint && npm run format:check && npm test && npm run build && npm run test:e2e"
-```
-
-In the Husky hooks:
-
-- `.husky/pre-commit`: `npx lint-staged`
-- `.husky/pre-push`: `npm run verify`
-
-In CI, after installing the dependencies, the verification step is just `npm run verify`.
+The command may be a package manager script, a `make` target, a build tool goal or a shell script. What matters is that it is only one, and that the hook and CI call it instead of repeating its steps. The guides in [stacks](../stacks/) have examples for each technology, and [tooling.md](tooling.md) lists what it should check.
 
 ## Prove that it fails
 
 A verification that never fails looks the same as one that passes. In a shell script, for example, `if <test command> | tail -20` reports the result of `tail`, and hides failing tests unless the script uses `set -o pipefail`.
 
-When adopting the verification or changing how it runs, break a test on purpose and confirm that both refuse it:
+When adopting the verification or changing how it runs, break a test on purpose in the worktree, commit the change, and confirm that the command and the hook refuse it. A simulated push to an empty temporary repository runs the real hook, without touching the project's remote:
 
 ```bash
 <verify command>; echo "exit code: $?"
-git hook run pre-push; echo "exit code: $?"
+
+tmp=$(mktemp -d) && git init -q --bare "$tmp"
+git push --dry-run "$tmp" HEAD:refs/heads/hook-test; echo "exit code: $?"
 ```
 
-Both exit codes must be different from zero. Then undo the change, and confirm that both are zero.
+Both exit codes must be different from zero, and the output must show the broken test as the reason. Then undo the commit, repeat, and confirm that both are zero. The second part matters: a hook that always fails also looks like one that works.
+
+Do not use `git hook run pre-push` for this. It does not say what is being pushed, and the pre-commit tool may then skip every check and report success.
 
 ## Watch out for
 
 - Do not bypass the hooks with `--no-verify`. If a hook fails, fix the cause.
-- Hooks must be installed by the project's normal setup, such as the `prepare` script with Husky. A hook that depends on a manual step ends up missing on some machine.
-- With Husky, `npm install -D <package>` does not run `prepare`. After adding Husky, run `npm install` and confirm that `git config core.hooksPath` prints `.husky/_`.
-- The verification command must not change files: use `format:check`, not `format`.
-- Lint warnings must cause a failure (`--max-warnings 0` in ESLint). Otherwise they pile up.
-- Browser tests against the production build need the build to run first.
-- In other stacks, keep the idea and swap the tool: it can be a `make` target or a script.
+- Hooks must be installed by the project's setup, automatically when the technology allows it. Otherwise, the command must be among the setup commands in `AGENTS.md`.
+- The verification command must not change files. Use the mode of the formatter that only checks.
+- Lint warnings must cause a failure. Otherwise they pile up.

@@ -6,7 +6,7 @@ This file provides guidance to AI coding agents when working with code in this r
 
 <What the project is, who uses it and what it does, in two or three sentences.>
 
-**Stack:** <language, framework and main libraries>
+**Stack:** <language and version, framework and main libraries>
 
 ## Commands
 
@@ -14,6 +14,7 @@ This file provides guidance to AI coding agents when working with code in this r
 <dev command>      # <what it does, and the local URL if there is one>
 <build command>    # <what it does and where the output goes>
 <lint command>     # <what it checks>
+<format command>   # <what it formats>
 <test command>     # <what it runs>
 
 <verify command>   # Everything: <list of the steps it runs>
@@ -21,8 +22,8 @@ This file provides guidance to AI coding agents when working with code in this r
 # Run a single test file
 <single test command>
 
-# Once per machine
-<setup command>
+# Once per clone
+<setup command>    # <dependencies, Git hooks and other tools>
 ```
 
 Run `<verify command>` before considering a change done. CI runs the same command, only on pull requests to `main`.
@@ -61,7 +62,7 @@ Git hooks, which must never be bypassed with `--no-verify`:
 
 ## Commits
 
-Use Conventional Commits, in <language>: `feat:`, `fix:`, `docs:`, `refactor:`, `test:` and `chore:`. Example: `fix: keep the country code when pasting a number`.
+Use Conventional Commits, in <language>: `feat:`, `fix:`, `docs:`, `refactor:`, `test:` and `chore:`. Example: `fix: reject an empty name`.
 
 ## Choosing the track
 

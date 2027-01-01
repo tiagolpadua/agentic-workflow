@@ -24,5 +24,5 @@ A small project without deployments may integrate directly into `main`. In that 
 
 ## Watch out for
 
-- A new worktree does not include ignored files, such as `node_modules/` and `.env`.
-- With Husky, a new worktree has no active hooks until the dependencies are installed, and Git gives no warning.
+- A new worktree does not include ignored files, such as installed dependencies and `.env`.
+- Depending on the hook manager, a new worktree has no active hooks until the dependencies are installed, and Git gives no warning.

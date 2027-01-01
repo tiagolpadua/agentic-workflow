@@ -9,8 +9,8 @@ In the commands below, `<path>` is the `agentic-workflow` folder.
 ### Propose
 
 1. **Check the source:** run `git -C <path> status --short`. If there are uncommitted changes, tell the user, because the version record will not include them.
-2. **Examine the project:** `AGENTS.md`, `CLAUDE.md` and other agent instructions, commands, hooks, CI, `.gitignore`, branches, worktrees and remotes.
-3. **Compare** it with [templates/AGENTS.template.md](templates/AGENTS.template.md) and the [practices](practices/).
+2. **Examine the project:** its technologies and tools, `AGENTS.md`, `CLAUDE.md` and other agent instructions, commands, hooks, CI, `.gitignore`, branches, worktrees and remotes.
+3. **Compare** it with [templates/AGENTS.template.md](templates/AGENTS.template.md) and the [practices](practices/). For the tools, use [practices/tooling.md](practices/tooling.md) and the guide for each technology in [stacks](stacks/).
 4. **Present the differences** (what already exists, what is missing and what conflicts) and wait for approval. A rule of the project's own prevails, unless the user decides to replace it. Until then, do not change any file.
 
 ### Prepare
@@ -52,6 +52,7 @@ An item that applies but was declined by the user goes to the deviations, with t
 
 ### If it applies
 
+- [ ] The project has code: each capability in [tooling.md](practices/tooling.md) exists, with the project's own tool or the one suggested in [stacks](stacks/)
 - [ ] The project has code or documents that tools can check: light pre-commit on staged files and full pre-push, both triggered and working
 - [ ] The project has lint, tests or formatting: they ignore both worktree folders
 - [ ] The project has a remote and deployments: CI runs the verification on pull requests to `main`, and not on pushes to the integration branch
