@@ -14,9 +14,9 @@ Work happens only in the integration branch, or in worktrees that are integrated
 
 In each project:
 
-1. If it works directly in `main`, create the integration branch, `dev` by default, and add the "Worktrees and integration" rules that depend on it.
+1. If it works directly in `main`, first run `git switch -c dev main` in the main checkout. Do this update from `dev` and integrate it into `dev`, even if the current `AGENTS.md` says `main`. In "Choosing the track" and "Worktrees and integration", replace `main` with `dev` wherever it is the integration branch, or add those sections if they are missing.
 2. Choose the path with the user. A project that already uses pull requests keeps them by default.
-3. In `AGENTS.md`, replace the "Production" section with the chosen version of "Integration with `main`" from the template, without the suffix in the heading. Keep what is specific to the project, such as how it raises the version.
+3. In `AGENTS.md`, replace the "Production" section, or add one if there is none, with the chosen version of "Integration with `main`" from the template, without the suffix in the heading. With the local merge, also remove the sentence about CI in "Commands", unless the project has CI on pull requests. Keep what is specific to the project, such as how it raises the version.
 4. Update the reference to "Production" in "Choosing the track", and the two items that changed in "Limits": merging into `main` only when the user asks, and never committing directly to it.
 
 ## 1.2.0 (2027-01-01)

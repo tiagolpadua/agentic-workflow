@@ -119,10 +119,10 @@ While the pull request is open, push to `<integration branch>` only to fix it, b
 
 `main` only receives finished work from `<integration branch>`, through a local merge, and only when the user asks. <If a push to `main` deploys the project: The push in step 4 deploys to production, and CI does not run before it.>
 
-1. Run `<verify command>` on `<integration branch>`.
-2. <How to raise the version and update the changelog, if the project does it.>
-3. In the main checkout, without local changes, run `git switch main`. If there is a remote, run `git fetch origin` and `git merge --ff-only origin/main`. Then run `git merge --ff-only <integration branch>`. If Git refuses any of them, go back to `<integration branch>`, stop and ask.
-4. If there is a remote, run `git push origin main <integration branch>`.
+1. <How to raise the version and update the changelog, if the project does it.>
+2. Run `<verify command>` on `<integration branch>`, with everything committed.
+3. In the main checkout, without local changes, run `git switch main`. If there is a remote, run `git fetch origin` and `git merge --ff-only origin/main`. Then run `git merge --ff-only <integration branch>`. If Git refuses any of them, or `git rev-parse main <integration branch>` does not show the same commit twice, go back to `<integration branch>`, stop and ask.
+4. If there is a remote, run `git push --atomic origin main <integration branch>`, which updates both branches or none. If it is refused, go back to `<integration branch>`, stop and ask.
 5. Run `git switch <integration branch>`.
 
 When the project goes to production, ask the user whether to change to pull requests. The steps are in the template of `agentic-workflow`, and the setup in its `practices/production.md`.

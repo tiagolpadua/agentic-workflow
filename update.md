@@ -11,7 +11,7 @@ The last section of each project's `AGENTS.md` holds the `agentic-workflow` vers
 
 - Version: 1.1.0
 - Deviations:
-  - no CI, because the project has no remote
+  - no pre-push hook, because the project has no remote
 ```
 
 It is a visible section, and not an HTML comment, because some agents remove comments before reading the file.

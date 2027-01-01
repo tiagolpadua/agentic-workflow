@@ -9,7 +9,7 @@ The rules and their steps are in the "Integration with `main`" sections of the [
 | Pull request | The project is in production. The merge triggers the deployment | CI and one more step in each deployment |
 | Local merge | The project is not in production yet, or prefers a faster flow | No clean environment checks the work. In production, the push deploys without CI |
 
-The choice belongs to the project. When a project that merges locally goes to production, review the choice. To change, replace the section in its `AGENTS.md` with the other version of the template, and do the [project setup](#project-setup) of the new path.
+The choice belongs to the project. When a project that merges locally goes to production, review the choice. To change, replace the section in its `AGENTS.md` with the other version of the template, add or remove the sentence about CI in "Commands", and do the [project setup](#project-setup) of the new path.
 
 ## Why
 

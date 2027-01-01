@@ -18,7 +18,7 @@ For a new or existing project whose `AGENTS.md` has no "Agentic workflow" sectio
 The alignment follows the light track, in its own worktree, so it does not interfere with work in progress.
 
 1. If the repository has no commits, ask the user to approve the first one. Branches and worktrees need it.
-2. Create the integration branch if it does not exist. It is `dev`, unless the project already uses another name. It is never `main`.
+2. Create the integration branch if it does not exist. If the main checkout has no local changes, switch it to that branch. It is `dev`, unless the project already uses another name. It is never `main`.
 3. In the integration branch, add `.worktrees/` and `.claude/worktrees/` to `.gitignore` and commit. If the main checkout is on another branch or has local changes, stop and ask.
 4. Create the worktree: `git worktree add .worktrees/align-practices -b chore/align-practices <integration branch>`. If the session is already in a worktree, stay in it and run `git merge <integration branch>`.
 
@@ -48,6 +48,7 @@ An item that applies but was declined by the user goes to the deviations, with t
 - [ ] A single verification command checks everything
 - [ ] The verification was [proven to fail](practices/verification.md#prove-that-it-fails) when something is broken
 - [ ] The integration branch exists locally, and it is not `main`
+- [ ] No rule in `AGENTS.md` tells the agent to commit or integrate tasks directly into `main`
 - [ ] `AGENTS.md` has only one "Integration with `main`" section, without a suffix in the heading
 - [ ] `git check-ignore .worktrees/ .claude/worktrees/` confirms that both folders are ignored
 - [ ] The version and the deviations are recorded
