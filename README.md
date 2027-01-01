@@ -1,13 +1,13 @@
 # agentic-workflow
 
-Practices for working with AI agents on software projects, gathered in one place so they are easy to replicate and adjust. This is a documentation repository: there is no code to install.
+Practices for working with AI agents on software projects, gathered in one place so they are easy to replicate and adjust. This is a documentation repository: projects do not install anything from it.
 
 The first version was extracted from the `AGENTS.md` of the `zzlink_web` project.
 
 ## Contents
 
 | Path | Purpose |
-|---|---|
+| --- | --- |
 | [templates/AGENTS.template.md](templates/AGENTS.template.md) | Agent instructions, with placeholders to fill in for each project |
 | [templates/CLAUDE.template.md](templates/CLAUDE.template.md) | Makes Claude Code read `AGENTS.md` |
 | [practices/agent-instructions.md](practices/agent-instructions.md) | What to write in `AGENTS.md` and what to leave out |
@@ -33,13 +33,15 @@ The same request works the first time and every time after that.
 The project to change is the one you were opened in, not this repository. Look for the line `<!-- agentic-workflow: <commit> -->` in the project's `AGENTS.md`:
 
 | Situation | Follow |
-|---|---|
+| --- | --- |
 | The line is missing, or there is no `AGENTS.md` | [apply.md](apply.md) |
 | The line has a commit | [update.md](update.md) |
 
 In both cases, show what you intend to change and wait for approval before changing any file.
 
 ## How to adjust a practice
+
+Run `npm install` once per clone. It installs the Git hooks that check the Markdown formatting.
 
 1. Change the rule in the template and the explanation in the matching practice, in the same commit.
 2. Explain the reason for the change in the commit message.

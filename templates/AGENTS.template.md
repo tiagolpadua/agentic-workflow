@@ -41,7 +41,7 @@ Git hooks, which must never be bypassed with `--no-verify`:
 ### Module responsibilities
 
 | File | Purpose |
-|---|---|
+| --- | --- |
 | `<path>` | <Responsibility, and the rule that must not be broken> |
 
 ### Testing scope

@@ -1,0 +1,5 @@
+{
+  "extends": "../.markdownlint.jsonc",
+  // Placeholders such as <description> look like HTML tags.
+  "MD033": false
+}

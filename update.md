@@ -6,7 +6,7 @@ Projects are updated on demand: a change in this repository only reaches a proje
 
 The last line of each project's `AGENTS.md` holds the `agentic-workflow` commit that was applied:
 
-```
+```html
 <!-- agentic-workflow: <commit> -->
 ```
 
@@ -26,7 +26,7 @@ In the commands below, `<path>` is the `agentic-workflow` folder.
 4. **Classify each change:**
 
    | Situation in the project | What to propose |
-   |---|---|
+   | --- | --- |
    | The rule matches the old template | Apply the change |
    | The rule was customized | Show both versions and ask |
    | The rule was removed or does not apply | Leave it out and say so |

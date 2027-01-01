@@ -1,8 +1,26 @@
 # AGENTS.md
 
-This repository gathers practices for working with AI agents. It contains only Markdown documentation: there is no build, no tests and no dependencies.
+This repository gathers practices for working with AI agents. The content is only Markdown documentation. npm is used just for the tools that check it: there is no build and no application code.
 
 **If you were asked to align another project with this repository, follow [README.md](README.md#if-you-are-an-agent-asked-to-align-a-project).** The rest of this file is only about editing this repository.
+
+## Commands
+
+```bash
+npm install       # Installs the tools and the Git hooks
+npm run lint      # Checks the formatting of every Markdown file
+npm run lint:fix  # Fixes what can be fixed automatically
+npm run verify    # Everything; for now, the same as lint
+```
+
+Run `npm run verify` before considering a change done.
+
+Git hooks (Husky), which must never be bypassed with `--no-verify`:
+
+- **Pre-commit (light):** fixes and checks the staged `.md` files only.
+- **Pre-push (full):** runs `npm run verify`, and a failure blocks the push.
+
+The lint rules are in `.markdownlint.jsonc`, and the files to check in `.markdownlint-cli2.jsonc`. `templates/.markdownlint.jsonc` has the exceptions for the placeholders.
 
 ## Layout
 

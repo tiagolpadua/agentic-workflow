@@ -4,7 +4,7 @@
 
 The instructions live in a single file, `AGENTS.md`, at the project root. `CLAUDE.md` contains only one line:
 
-```
+```text
 @AGENTS.md
 ```
 
@@ -15,7 +15,7 @@ Several agents read `AGENTS.md`, and Claude Code imports it through that line. W
 ## What to include
 
 | Section | Content |
-|---|---|
+| --- | --- |
 | Project overview | What the project does and its stack |
 | Commands | The real commands, including how to run a single test, what to set up on each machine and what each Git hook runs |
 | Architecture | Patterns the code does not make clear, with the reason |

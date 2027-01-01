@@ -11,7 +11,7 @@ The skills make the agent understand the request, write down the decision and pr
 ## The flow
 
 | Step | Skill | Result |
-|---|---|---|
+| --- | --- | --- |
 | 1. Understand and design | `superpowers:brainstorming` | Approved spec |
 | 2. Plan | `superpowers:writing-plans` | Approved plan |
 | 3. Isolate | `superpowers:using-git-worktrees` | Worktree in `.worktrees/`, see [worktrees.md](worktrees.md) |
@@ -27,7 +27,7 @@ For a bug, start with `superpowers:systematic-debugging` to find the cause befor
 Superpowers gives priority to the project's instructions, so these differences must be stated in `AGENTS.md`:
 
 | Topic | Skill default (version 7.0.2) | Our rule |
-|---|---|---|
+| --- | --- | --- |
 | Creating the worktree | Prefers the agent's native tool, which may use another folder | `git worktree add`, always in `.worktrees/` |
 | Starting point | The current branch | The local `dev` branch |
 | Plan and spec when done | Stay where they are | Move to `archived/` |
@@ -37,7 +37,7 @@ Superpowers gives priority to the project's instructions, so these differences m
 
 Superpowers is installed in the agent, not in the project. Each person installs it once per agent. In Claude Code:
 
-```
+```text
 /plugin install superpowers@claude-plugins-official
 ```
 

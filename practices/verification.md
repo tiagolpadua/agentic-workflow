@@ -18,7 +18,7 @@ The hooks have different weights because commits are frequent and pushes are not
 ## Where each check runs
 
 | When | What runs | Goal |
-|---|---|---|
+| --- | --- | --- |
 | Pre-commit | Lint and format fixes, on staged files only | Be fast |
 | Before finishing | The full command | Prove the change works |
 | Pre-push | The full command | Keep broken code from being pushed |
@@ -43,6 +43,7 @@ In CI, after installing the dependencies, the verification step is just `npm run
 
 - Do not bypass the hooks with `--no-verify`. If a hook fails, fix the cause.
 - Hooks must be installed by the project's normal setup, such as the `prepare` script with Husky. A hook that depends on a manual step ends up missing on some machine.
+- With Husky, `npm install -D <package>` does not run `prepare`. After adding Husky, run `npm install` and confirm that `git config core.hooksPath` prints `.husky/_`.
 - The verification command must not change files: use `format:check`, not `format`.
 - Lint warnings must cause a failure (`--max-warnings 0` in ESLint). Otherwise they pile up.
 - Browser tests against the production build need the build to run first.

@@ -3,7 +3,7 @@
 ## Rule
 
 | Document | In progress | Completed |
-|---|---|---|
+| --- | --- | --- |
 | Spec: what to do and why | `docs/superpowers/specs/` | `docs/superpowers/specs/archived/` |
 | Plan: how to do it, in steps | `docs/superpowers/plans/` | `docs/superpowers/plans/archived/` |
 

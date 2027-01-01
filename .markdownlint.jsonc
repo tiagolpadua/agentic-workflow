@@ -1,0 +1,8 @@
+{
+  // Paragraphs are not wrapped, so lines have no maximum length.
+  "MD013": false,
+  // CLAUDE.md contains only an import, so it has no heading.
+  "MD041": false,
+  // One table style: single spaces around the cells, no column alignment.
+  "MD060": { "style": "compact" }
+}
