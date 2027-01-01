@@ -1,6 +1,6 @@
 {
   "globs": ["**/*.md"],
-  "ignores": ["node_modules/**", ".worktrees/**", ".claude/worktrees/**"],
+  "ignores": ["node_modules/**", ".worktrees/**", ".claude/worktrees/**", ".superpowers/**"],
   // Reports links to local files that do not exist.
   "customRules": ["markdownlint-rule-relative-links"]
 }

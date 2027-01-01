@@ -4,11 +4,11 @@ For a new or existing project whose `AGENTS.md` has no "Agentic workflow" sectio
 
 ## Procedure for the agent
 
-In the commands below, `<path>` is the `agentic-workflow` folder.
+`<path>` is the `agentic-workflow` folder, `<latest>` is the tag of its latest version and `<source>` is the temporary folder with a copy of that version. See [Get the published version](README.md#get-the-published-version).
 
 ### Propose
 
-1. **Check the source:** run `git -C <path> status --short`. If there are uncommitted changes, tell the user, because the version record will not include them.
+1. **Check the source:** confirm that you are reading this file from `<source>`, and not from `<path>`, which may have unpublished work.
 2. **Examine the project:** its technologies and tools, the current unit test coverage, `AGENTS.md`, `CLAUDE.md` and other agent instructions, commands, hooks, CI, `.gitignore`, branches, worktrees and remotes.
 3. **Compare** it with [templates/AGENTS.template.md](templates/AGENTS.template.md) and the [practices](practices/). For the tools, use [practices/tooling.md](practices/tooling.md) and the guide for each technology in [stacks](stacks/).
 4. **Present the differences** (what already exists, what is missing and what conflicts) and wait for approval. A rule of the project's own prevails, unless the user decides to replace it. Until then, do not change any file.
@@ -31,7 +31,7 @@ The alignment follows the light track, in its own worktree, so it does not inter
    - in an existing file, preserve the project-specific content.
 2. **Unify the instructions:** if `CLAUDE.md` has content of its own, move it to `AGENTS.md` before replacing it with the content of [templates/CLAUDE.template.md](templates/CLAUDE.template.md). If it is a symbolic link to `AGENTS.md`, keep it.
 3. **Set up what the rules require**, as approved. The reasons and details are in the [practices](practices/).
-4. **Record the version and the deviations** in the "Agentic workflow" section. The version is the output of `git -C <path> rev-parse --short HEAD`.
+4. **Record the version and the deviations** in the "Agentic workflow" section. The version is `<latest>` without the `v`, such as `1.1.0`.
 5. **Go through the checklist** below.
 6. **Integrate** as described in the project's new `AGENTS.md`, and report the deviations and what is still pending.
 

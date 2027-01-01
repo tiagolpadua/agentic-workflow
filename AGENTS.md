@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This repository gathers practices for working with AI agents. The content is only Markdown documentation. npm is used just for the tools that check it: there is no build and no application code.
+This repository gathers practices for working with AI agents. The content is Markdown documentation, and the only code is the script that checks the version in pull requests. npm is used just for the tools that check all this: there is no build and no application.
 
 **If you were asked to align another project with this repository, follow [README.md](README.md#if-you-are-an-agent-asked-to-align-a-project).** The rest of this file is only about editing this repository.
 
@@ -10,7 +10,8 @@ This repository gathers practices for working with AI agents. The content is onl
 npm install       # Installs the tools and the Git hooks
 npm run lint      # Checks the formatting and the local links of every Markdown file
 npm run lint:fix  # Fixes what can be fixed automatically
-npm run verify    # Everything; for now, the same as lint
+npm test          # Tests the version check
+npm run verify    # Everything: lint and tests
 ```
 
 Run `npm run verify` before considering a change done.
@@ -31,6 +32,9 @@ The lint rules are in `.markdownlint.jsonc`, and the files to check in `.markdow
 - `update.md`: the procedure for bringing changes to a project that already uses them.
 - `CHANGELOG.md`: the changes that affect the projects, read by `update.md`.
 - `REVIEW.md`: pending items about this repository.
+- `scripts/`: the version check and its tests.
+- `.github/workflows/`: the check required in pull requests to `main`, and the version tag created after the merge.
+- `docs/superpowers/`: specs and plans for changes to this repository. The ones in `archived/` are history, not instructions.
 
 ## Conventions
 
@@ -39,8 +43,27 @@ The lint rules are in `.markdownlint.jsonc`, and the files to check in `.markdow
 - Keep `templates/`, `practices/`, `apply.md` and `update.md` independent of technology. Commands, tools and settings of a technology go in `stacks/`, except in short examples.
 - The files in `stacks/` have the same capabilities table, in the order of `practices/tooling.md`.
 - Templates must not contain names, paths or commands from a specific project. Use placeholders in the form `<description>`.
-- Projects record the commit they adopted. Do not rewrite history that has been published or applied, and explain the reason for each change in the commit message.
+- Projects record the version they adopted. Do not rewrite history that has been published or applied, and explain the reason for each change in the commit message.
 - Record only practices already tried in a project or decided by the maintainer, not untested ideas.
-- When a change affects the projects, add an entry to `CHANGELOG.md` with what to do in them. Leave out formatting and wording changes.
-- Commit directly to `main`, using Conventional Commits. This repository is exempt from worktrees, the integration branch and CI, because it only has documentation and nothing is deployed.
+- When a change affects the projects, add an entry under `## Unreleased`, at the top of `CHANGELOG.md`, with what to do in them. Create the section if it does not exist. Leave out formatting and wording changes.
+- Commit directly to `dev`, using Conventional Commits. Work done in a worktree is integrated into `dev` with `git merge --ff-only`. This repository is exempt from mandatory worktrees, because it is almost only documentation.
+- Never commit or push to `main`. It only changes through a [release](#releases).
 - When you create, rename or remove a file, update the table in `README.md`.
+
+## Releases
+
+Every pull request merged into `main` raises the version, and GitHub blocks the merge otherwise. The type says what the version means for a project:
+
+| Type | Meaning for a project |
+| --- | --- |
+| Patch | Nothing to do. The entry says so |
+| Minor | There is something new to apply |
+| Major | A rule already adopted changed or was removed |
+
+Release only when the maintainer asks:
+
+1. On `dev`, choose the type from the entries under `## Unreleased`. If there are none, write one that says there is nothing to do in the projects, and use patch.
+2. Rename `## Unreleased` to `## <version> (<YYYY-MM-DD>)`, run `npm version <version> --no-git-tag-version` and `npm run verify`, and commit as `chore: release <version>`.
+3. Run `git fetch origin` and `node scripts/check-version.mjs origin/main`, the same check that GitHub runs.
+4. Push `dev` and open the pull request: `gh pr create --base main --head dev --title "Release <version>" --body "<changelog entry>"`. Leave the merge to the maintainer, always with a merge commit, so that the two branches do not diverge. While the pull request is open, push to `dev` only to fix it, because each push changes what will be released.
+5. After the merge, the Tag workflow creates the tag `v<version>`. Wait for it, run `git fetch --tags origin` and confirm that the tag points to `origin/main`. Without it, projects keep receiving the previous version. Then run `git merge origin/main` on `dev`.
