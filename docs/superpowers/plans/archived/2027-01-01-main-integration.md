@@ -8,7 +8,7 @@
 
 **Tech Stack:** Markdown only.
 
-**Spec:** [2027-01-01-main-integration-design.md](../specs/2027-01-01-main-integration-design.md)
+**Spec:** [2027-01-01-main-integration-design.md](../../specs/archived/2027-01-01-main-integration-design.md)
 
 ## Global Constraints
 

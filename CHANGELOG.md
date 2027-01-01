@@ -6,6 +6,19 @@ What changed for the projects in each version, and what to do in a project that 
 - **Minor** (`1.1.0`): there is something new to apply.
 - **Major** (`2.0.0`): a rule already adopted changed or was removed.
 
+## Unreleased
+
+### Two paths to `main`
+
+Work happens only in the integration branch, or in worktrees that are integrated into it, and never directly in `main`. Each project chooses how finished work reaches `main`: a pull request, for projects in production, or a local merge. See [Choosing the path](practices/production.md#choosing-the-path).
+
+In each project:
+
+1. If it works directly in `main`, create the integration branch, `dev` by default, and add the "Worktrees and integration" rules that depend on it.
+2. Choose the path with the user. A project that already uses pull requests keeps them by default.
+3. In `AGENTS.md`, replace the "Production" section with the chosen version of "Integration with `main`" from the template, without the suffix in the heading. Keep what is specific to the project, such as how it raises the version.
+4. Update the reference to "Production" in "Choosing the track", and the two items that changed in "Limits": merging into `main` only when the user asks, and never committing directly to it.
+
 ## 1.2.0 (2027-01-01)
 
 ### Title and description in the production pull request
