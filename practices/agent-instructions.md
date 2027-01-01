@@ -20,9 +20,10 @@ Several agents read `AGENTS.md`, and Claude Code imports it through that line. W
 | Commands | The real commands, including how to run a single test, what to set up on each machine and what each Git hook runs |
 | Architecture | Patterns the code does not make clear, with the reason |
 | Testing scope | What each type of test covers |
-| Superpowers | See [superpowers.md](superpowers.md) |
+| Choosing the track | See [superpowers.md](superpowers.md) |
 | Plans and specs | See [plans-and-specs.md](plans-and-specs.md) |
-| Worktrees | See [worktrees.md](worktrees.md) |
+| Worktrees and integration | See [worktrees.md](worktrees.md) |
+| Production | See [production.md](production.md) |
 
 Pay special attention to what looks like a mistake but is intentional. In `zzlink_web`, for example, the file explains why a lint rule is disabled and warns against adding `x-init`, because Alpine already calls `init()` by itself. Without this, an agent tends to "fix" what is right.
 

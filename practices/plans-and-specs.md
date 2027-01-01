@@ -7,7 +7,7 @@
 | Spec: what to do and why | `docs/superpowers/specs/` | `docs/superpowers/specs/archived/` |
 | Plan: how to do it, in steps | `docs/superpowers/plans/` | `docs/superpowers/plans/archived/` |
 
-Finishing an implementation includes moving its plan and spec to `archived/`. It is not done until both are there.
+Only the full track has a spec and a plan, see [superpowers.md](superpowers.md). Finishing that work includes moving both to `archived/`. It is not done until they are there.
 
 ## Why
 
@@ -24,8 +24,8 @@ touch docs/superpowers/{specs,plans}/archived/.gitkeep
 
 ## When to commit and archive
 
-1. **Before creating the worktree,** commit the spec and the plan to `dev`. A new worktree only contains committed files.
-2. **After the verification passes and before the merge,** archive both in the worktree and commit. The code and the archiving then reach `dev` in the same merge.
+1. **Before creating the worktree,** commit the spec and the plan to the integration branch. A new worktree only contains committed files. If the session is already in a worktree, commit them there.
+2. **After the implementation and before the final verification,** archive both in the worktree and commit. The code and the archiving are then verified and integrated together.
 
 ```bash
 git mv docs/superpowers/specs/<spec>.md docs/superpowers/specs/archived/

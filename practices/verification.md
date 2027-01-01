@@ -20,9 +20,9 @@ The hooks have different weights because commits are frequent and pushes are not
 | When | What runs | Goal |
 | --- | --- | --- |
 | Pre-commit | Lint and format fixes, on staged files only | Be fast |
-| Before finishing | The full command | Prove the change works |
+| Before integrating | The full command, with the latest integration branch already merged in | Prove that the change works together with the others |
 | Pre-push | The full command | Keep broken code from being pushed |
-| CI | The same full command | Confirm in a clean environment |
+| CI, on pull requests to `main` | The same full command | Confirm in a clean environment before production, see [production.md](production.md) |
 
 ## Example: Node, as in `zzlink_web`
 

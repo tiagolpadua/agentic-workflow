@@ -1,35 +1,28 @@
-# Worktrees
+# Worktrees and integration
 
-## Rule
-
-Every implementation done with Superpowers happens in its own worktree, never in the main checkout. Worktrees live in `.worktrees/`, at the project root, and that folder is in `.gitignore`.
-
-1. Commit the spec and the plan to the local `dev` branch.
-2. Create the worktree from `dev`: `git worktree add .worktrees/<name> -b <branch> dev`
-3. Install the dependencies and implement the work there.
-4. Run the full [verification](verification.md).
-5. [Archive](plans-and-specs.md) the plan and the spec, and commit.
-6. From the main checkout, merge the branch into the local `dev` branch and run the full verification again.
-7. Remove the worktree and the branch: `git worktree remove .worktrees/<name>` and `git branch -d <branch>`
+The rule and its steps are in the "Worktrees and integration" section of the [template](../templates/AGENTS.template.md). This page explains the reasons and the setup.
 
 ## Why
 
-The main checkout stays usable while the agent works, and more than one agent can work at the same time without changing each other's files.
+- **One worktree per task:** several agents can work at the same time without changing each other's files.
+- **The starting point matters more than the folder.** Some tools create the worktree before the agent reads `AGENTS.md`. The Claude desktop app uses `.claude/worktrees/` and may start from `main`, which can be far behind `dev`. Fighting over the folder is useless, but starting from old code causes real conflicts.
+- **Update, verify, then fast-forward.** Bringing the integration branch into the task's branch first means that the verified result is exactly the one that gets integrated. If two tasks finish together, Git refuses the second fast-forward, and that task updates and verifies again. The integration branch is never broken by a combination that nobody tested.
+- **No push after each task.** With several tasks in progress, constant pushes would run CI repeatedly and use up its credits. See [production.md](production.md).
+
+## Integration branch
+
+It is the branch where finished work comes together. The default is `dev`, and a project may use another. Use `dev` when there are deployments to production or parallel tasks. It must exist locally: `git branch dev main`.
+
+A small project without deployments may integrate directly into `main`. In that case, remove the "Production" section from its `AGENTS.md`.
 
 ## Project setup
 
-- **`dev` branch:** it must exist locally. If it does not, create it from `main`: `git branch dev main`.
-- **Git:** add `.worktrees/` to `.gitignore`. Check with `git check-ignore .worktrees/`.
-- **Lint, tests and formatting:** make sure they ignore `.worktrees/`. In `zzlink_web`, the folder was added to the ESLint ignores so that a warning in a worktree would not fail the checks of the main checkout.
+- **Git:** add `.worktrees/` and `.claude/worktrees/` to `.gitignore`. Check with `git check-ignore .worktrees/ .claude/worktrees/`.
+- **Lint, tests and formatting:** make sure they ignore both folders. In `zzlink_web`, a warning in a worktree would fail the checks of the main checkout.
+- **Main checkout:** keep the integration branch checked out in it, because the last merge happens there.
+- **Claude Code:** it starts new worktrees from the repository's default branch. The `worktree.baseRef` setting with the value `"head"` makes it start from the current local commit.
 
 ## Watch out for
 
-- **Native worktree tools:** Superpowers prefers them, but they may use another folder, such as `.claude/worktrees/`. `AGENTS.md` must ask for `git worktree add` explicitly.
-- **Ignored files:** a new worktree does not include `node_modules/`, `.env` and the like. With Husky, the hooks do not run either until the dependencies are installed.
-- **`dev` without a remote:** the Superpowers finishing skill runs `git pull` before merging. Skip it when `dev` has no upstream.
-- **Merging does not trigger the pre-push hook.** That is why the verification runs again after the merge.
-- **Do not use `--force`** to remove a worktree: when Git refuses, there are changes that would be lost.
-
-## When it does not fit
-
-This flow assumes one person integrating their own work, without a pull request. A project that requires PR review should replace the merge step in its `AGENTS.md`.
+- A new worktree does not include ignored files, such as `node_modules/` and `.env`.
+- With Husky, a new worktree has no active hooks until the dependencies are installed, and Git gives no warning.

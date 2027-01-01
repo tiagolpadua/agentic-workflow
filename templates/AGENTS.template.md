@@ -25,7 +25,7 @@ This file provides guidance to AI coding agents when working with code in this r
 <setup command>
 ```
 
-Run `<verify command>` before considering a change done. CI runs the same command.
+Run `<verify command>` before considering a change done. CI runs the same command, only on pull requests to `main`.
 
 Git hooks, which must never be bypassed with `--no-verify`:
 
@@ -48,28 +48,52 @@ Git hooks, which must never be bypassed with `--no-verify`:
 
 - **<Test type> (<tool>, `<path>`):** <what it covers>
 
-## Superpowers
+## Choosing the track
 
-Use the Superpowers skills for features, behavior changes, refactorings and bug fixes. Only trivial edits, such as a typo, may skip them. Start with `superpowers:brainstorming`, or with `superpowers:systematic-debugging` for a bug. If the skills are not available, tell the user before continuing.
+Choose by risk, not only by size. When in doubt, use the full track.
 
-The rules in the next two sections take precedence over the defaults of the skills.
+| Track | When | What to do |
+| --- | --- | --- |
+| Trivial | Typo, text or documentation only | Commit directly to `<integration branch>` |
+| Light | Small, well-defined change or bug fix, with no effect on a public contract, stored data, permissions or production behavior beyond the fix | No brainstorming, spec or plan. Use a worktree, start with a failing test when there is behavior to test, and run `<verify command>` |
+| Full | Everything else | Superpowers flow, from `superpowers:brainstorming` to the merge, with a spec and a plan |
+
+For a bug in any track, start with `superpowers:systematic-debugging`. If the Superpowers skills are not available, tell the user before continuing.
+
+The sections "Plans and specs", "Worktrees and integration" and "Production" take precedence over the defaults of the skills.
 
 ## Plans and specs
 
 Plans live in `docs/superpowers/plans/` and their specs in `docs/superpowers/specs/`. Each of those directories has an `archived/` folder for completed work, which is history and not current instructions.
 
-An implementation is only finished after its plan and spec are moved to `archived/`. If anything in the plan is left undone, both stay where they are.
+Work that has a plan is only finished after the plan and its spec are moved to `archived/`. If anything in the plan is left undone, both stay where they are.
 
-## Worktrees
+## Worktrees and integration
 
-Every implementation done with Superpowers must happen in its own git worktree, never in the main checkout. Worktrees live in `.worktrees/` at the project root, which is git-ignored. Use `git worktree add` even if a native worktree tool is available, because native tools may use another folder.
+Work in the light and full tracks happens in its own git worktree, never in the main checkout. Several tasks may be in progress at the same time, so never touch the worktrees or branches of other tasks.
 
-1. Commit the spec and the plan to the local `dev` branch.
-2. Create the worktree from `dev`: `git worktree add .worktrees/<name> -b <branch> dev`
-3. Install the dependencies and implement the work there.
-4. Run `<verify command>`.
-5. Move the plan and the spec to their `archived/` folders with `git mv`, and commit.
-6. From the main checkout, merge the branch into the local `dev` branch, without opening a pull request, and run `<verify command>` again. Do not push unless asked.
-7. Delete the worktree and the branch: `git worktree remove .worktrees/<name>` and `git branch -d <branch>`
+1. **Start from `<integration branch>`.**
+   - If the session is already in a worktree, stay in it, whatever its folder. Create a branch if there is none, and run `git merge <integration branch>` before starting, because it may have been created from an older commit.
+   - Otherwise, if there is a spec and a plan, commit them to `<integration branch>` first. Then run `git worktree add .worktrees/<name> -b <branch> <integration branch>`, even if a native worktree tool is available.
+2. **Install the dependencies** in the worktree. Without them, the Git hooks may be skipped silently.
+3. **Implement** the work and commit it.
+4. **Archive** the plan and the spec, if there are any, with `git mv`, and commit.
+5. **Bring in the latest work:** run `git merge <integration branch>` in the worktree, resolve any conflicts and run `<verify command>`.
+6. **Integrate:** from the main checkout, with `<integration branch>` checked out, run `git merge --ff-only <branch>`. If Git refuses because `<integration branch>` has moved, go back to step 5. If the main checkout is on another branch, or its local changes get in the way, stop and ask.
+7. **Clean up:** run `git worktree remove .worktrees/<name>` and `git branch -d <branch>`. Never use `--force` or `-D`: if Git refuses, there is work that would be lost. If a tool created the worktree, leave the cleanup to it.
+
+The integration choice is already made: do not show the menu of `superpowers:finishing-a-development-branch`, do not run `git pull`, do not open a pull request and do not push. Several tasks share `<integration branch>`, and pushing after each one would waste CI credits.
+
+## Production
+
+`main` is what runs in production. It only changes through a pull request from `<integration branch>`, and only when the user asks for a deployment.
+
+1. Run `<verify command>` on `<integration branch>`.
+2. <How to raise the version and update the changelog, if the project does it.>
+3. Push `<integration branch>` and open the pull request: `gh pr create --base main --head <integration branch>`
+4. Wait for CI to pass. Leave the merge to the user, unless they ask for it. Use a merge commit, not squash or rebase, so that the two branches do not diverge.
+5. After the merge, bring `main` back: run `git fetch origin` and `git merge origin/main` on `<integration branch>`.
+
+While the pull request is open, push to `<integration branch>` only to fix it, because each push runs CI again and changes what will be deployed.
 
 <!-- agentic-workflow: <commit> -->
