@@ -23,7 +23,7 @@ The file is loaded in every session, so each line costs context, and a long file
 | Project overview | What the project does and its stack |
 | Commands | The real commands, including how to run a single test, what to set up on each machine and what each Git hook runs |
 | Architecture | Patterns the code does not make clear, with the reason |
-| Testing scope | What each type of test covers |
+| Testing scope | What each type of test covers, and the minimum coverage, see [tooling.md](tooling.md#test-coverage) |
 | Limits and commits | See [limits.md](limits.md) |
 | Choosing the track | See [superpowers.md](superpowers.md) |
 | Plans and specs | See [plans-and-specs.md](plans-and-specs.md) |

@@ -16,6 +16,7 @@ This file provides guidance to AI coding agents when working with code in this r
 <lint command>     # <what it checks>
 <format command>   # <what it formats>
 <test command>     # <what it runs>
+<coverage command> # Unit tests with coverage, fails below 75% of lines
 
 <verify command>   # Everything: <list of the steps it runs>
 
@@ -48,6 +49,8 @@ Git hooks, which must never be bypassed with `--no-verify`:
 ### Testing scope
 
 - **<Test type> (<tool>, `<path>`):** <what it covers>
+
+Unit tests must cover at least 75% of the lines of the project's code. `<verify command>` measures it with <coverage tool> and fails below that. When it fails, write the missing tests: never lower the minimum, exclude code or write tests without assertions just to pass.
 
 ## Limits
 

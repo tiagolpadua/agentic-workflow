@@ -43,6 +43,8 @@ git push --dry-run "$tmp" HEAD:refs/heads/hook-test; echo "exit code: $?"
 
 Both exit codes must be different from zero, and the output must show the broken test as the reason. Then undo the commit, repeat, and confirm that both are zero. The second part matters: a hook that always fails also looks like one that works.
 
+Prove the [minimum coverage](tooling.md#test-coverage) too, because a broken test does not exercise it: with all tests passing, set the minimum above the current coverage, confirm that the command fails for that reason, and restore it to 75%. Also confirm that a source file without tests appears in the report with 0%.
+
 Do not use `git hook run pre-push` for this. It does not say what is being pushed, and the pre-commit tool may then skip every check and report success.
 
 ## Watch out for

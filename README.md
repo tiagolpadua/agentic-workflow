@@ -13,7 +13,7 @@ The first version was extracted from the `AGENTS.md` of the `zzlink_web` project
 | [practices/agent-instructions.md](practices/agent-instructions.md) | What to write in `AGENTS.md` and what to leave out |
 | [practices/superpowers.md](practices/superpowers.md) | The development flow and its three tracks, guided by the Superpowers skills |
 | [practices/verification.md](practices/verification.md) | A single verification command, light pre-commit and full pre-push |
-| [practices/tooling.md](practices/tooling.md) | What every project needs: formatter, linter, tests, pinned versions, hooks |
+| [practices/tooling.md](practices/tooling.md) | What every project needs: formatter, linter, tests with minimum coverage, pinned versions, hooks |
 | [practices/plans-and-specs.md](practices/plans-and-specs.md) | Where plans and specs live, and archiving them when finished |
 | [practices/worktrees.md](practices/worktrees.md) | One worktree per task, integrated locally without a push |
 | [practices/production.md](practices/production.md) | Pull request to `main`, only to deploy to production |
