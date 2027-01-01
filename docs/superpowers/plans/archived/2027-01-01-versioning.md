@@ -8,7 +8,7 @@
 
 **Tech Stack:** Node 24 (`node --test`, no new dependencies), GitHub Actions, Markdown.
 
-**Spec:** [2027-01-01-versioning-design.md](../specs/2027-01-01-versioning-design.md)
+**Spec:** [2027-01-01-versioning-design.md](../../specs/archived/2027-01-01-versioning-design.md)
 
 ## Global Constraints
 

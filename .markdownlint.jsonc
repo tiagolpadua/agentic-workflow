@@ -3,6 +3,8 @@
   "MD013": false,
   // CLAUDE.md contains only an import, so it has no heading.
   "MD041": false,
+  // Different versions in the changelog may repeat a subheading.
+  "MD024": { "siblings_only": true },
   // Makefiles need tabs, so they are allowed inside code blocks.
   "MD010": { "code_blocks": false },
   // One table style: single spaces around the cells, no column alignment.
