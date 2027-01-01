@@ -1,0 +1,27 @@
+name: Tag
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Create the version tag
+        run: |
+          tag="v$(node -p "require('./package.json').version")"
+          existing="$(git ls-remote origin "refs/tags/$tag" | cut -f1)"
+          if [ "$existing" = "$GITHUB_SHA" ]; then
+            echo "$tag already points to this commit."
+          elif [ -n "$existing" ]; then
+            echo "$tag already belongs to $existing." >&2
+            exit 1
+          else
+            git tag "$tag"
+            git push origin "refs/tags/$tag"
+          fi
