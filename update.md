@@ -20,7 +20,10 @@ It is a visible section, and not an HTML comment, because some agents remove com
 
 `<path>` is the `agentic-workflow` folder, `<latest>` is the tag of its latest version and `<source>` is the temporary folder with a copy of that version. See [Get the published version](README.md#get-the-published-version).
 
-1. **Read the record** in the project's `AGENTS.md`. It has a version or, in projects aligned before the versions existed, a commit. Below, `<old>` is the tag of that version, such as `v1.0.0`, or that commit. If there is no record, or `<old>` does not exist in `<path>`, follow [apply.md](apply.md).
+1. **Read the record** in the project's `AGENTS.md`. It has a version or, in projects aligned before the versions existed, a commit. Below, `<old>` is the tag of that version, such as `v1.0.0`, or that commit.
+   - If there is no record, follow [apply.md](apply.md).
+   - If the recorded version is higher than `<latest>`, the local copy of `agentic-workflow` is outdated. Stop and tell the user to update it. Never record a lower version.
+   - If `<old>` does not exist in `<path>` for any other reason, tell the user and follow [apply.md](apply.md), keeping the recorded deviations.
 2. **Check the source:** confirm that you are reading this file from `<source>`, and not from `<path>`, which may have unpublished work.
 3. **Read the new entries** of the [changelog](CHANGELOG.md):
    - If the record has a version, they are the ones above that version.

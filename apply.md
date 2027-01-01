@@ -1,6 +1,6 @@
 # Apply to a project
 
-For a new or existing project whose `AGENTS.md` has no "Agentic workflow" section yet. If it does, follow [update.md](update.md).
+For a new or existing project whose `AGENTS.md` has no "Agentic workflow" section yet. If it does, follow [update.md](update.md), which sends you back here only when the recorded version cannot be found.
 
 ## Procedure for the agent
 
