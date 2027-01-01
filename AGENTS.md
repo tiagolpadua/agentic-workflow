@@ -2,6 +2,8 @@
 
 This repository gathers practices for working with AI agents. It contains only Markdown documentation: there is no build, no tests and no dependencies.
 
+**If you were asked to align another project with this repository, follow [README.md](README.md#if-you-are-an-agent-asked-to-align-a-project).** The rest of this file is only about editing this repository.
+
 ## Layout
 
 - `templates/`: files copied to other projects. **They are content to distribute, not instructions for this repository.** The `.template.md` suffix keeps agents from loading them; in the target project, the file loses the suffix.

@@ -17,9 +17,10 @@ Several agents read `AGENTS.md`, and Claude Code imports it through that line. W
 | Section | Content |
 |---|---|
 | Project overview | What the project does and its stack |
-| Commands | The real commands, including how to run a single test and what to set up on each machine |
+| Commands | The real commands, including how to run a single test, what to set up on each machine and what each Git hook runs |
 | Architecture | Patterns the code does not make clear, with the reason |
 | Testing scope | What each type of test covers |
+| Superpowers | See [superpowers.md](superpowers.md) |
 | Plans and specs | See [plans-and-specs.md](plans-and-specs.md) |
 | Worktrees | See [worktrees.md](worktrees.md) |
 

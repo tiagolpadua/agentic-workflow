@@ -27,9 +27,10 @@ This file provides guidance to AI coding agents when working with code in this r
 
 Run `<verify command>` before considering a change done. CI runs the same command.
 
-Pre-commit hook runs <fast fixes, such as lint and format> on staged files.
+Git hooks, which must never be bypassed with `--no-verify`:
 
-Pre-push hook runs `<verify command>`, and a failure blocks the push.
+- **Pre-commit (light):** runs <fast fixes, such as lint and format> on staged files only.
+- **Pre-push (full):** runs `<verify command>`, and a failure blocks the push.
 
 ## Architecture
 
@@ -47,17 +48,28 @@ Pre-push hook runs `<verify command>`, and a failure blocks the push.
 
 - **<Test type> (<tool>, `<path>`):** <what it covers>
 
+## Superpowers
+
+Use the Superpowers skills for features, behavior changes, refactorings and bug fixes. Only trivial edits, such as a typo, may skip them. Start with `superpowers:brainstorming`, or with `superpowers:systematic-debugging` for a bug. If the skills are not available, tell the user before continuing.
+
+The rules in the next two sections take precedence over the defaults of the skills.
+
 ## Plans and specs
 
-Plans live in `docs/superpowers/plans/` and their specs in `docs/superpowers/specs/`. When a plan is completely implemented, move both the plan and its spec to the `archived/` folder inside each of those directories.
+Plans live in `docs/superpowers/plans/` and their specs in `docs/superpowers/specs/`. Each of those directories has an `archived/` folder for completed work, which is history and not current instructions.
+
+An implementation is only finished after its plan and spec are moved to `archived/`. If anything in the plan is left undone, both stay where they are.
 
 ## Worktrees
 
-All implementation work on plans, and any other implementation done with superpowers, must happen in a separate git worktree, never in the main checkout. Worktrees live in `.worktrees/` at the project root, which is git-ignored.
+Every implementation done with Superpowers must happen in its own git worktree, never in the main checkout. Worktrees live in `.worktrees/` at the project root, which is git-ignored. Use `git worktree add` even if a native worktree tool is available, because native tools may use another folder.
 
-1. Create the worktree from the local `dev` branch: `git worktree add .worktrees/<name> -b <branch> dev`
-2. Implement the plan there.
-3. When the work is finished, merge the branch into the local `dev` branch.
-4. After the merge, delete the worktree: `git worktree remove .worktrees/<name>`
+1. Commit the spec and the plan to the local `dev` branch.
+2. Create the worktree from `dev`: `git worktree add .worktrees/<name> -b <branch> dev`
+3. Install the dependencies and implement the work there.
+4. Run `<verify command>`.
+5. Move the plan and the spec to their `archived/` folders with `git mv`, and commit.
+6. From the main checkout, merge the branch into the local `dev` branch, without opening a pull request, and run `<verify command>` again. Do not push unless asked.
+7. Delete the worktree and the branch: `git worktree remove .worktrees/<name>` and `git branch -d <branch>`
 
 <!-- agentic-workflow: <commit> -->

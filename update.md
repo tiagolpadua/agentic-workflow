@@ -2,12 +2,6 @@
 
 Projects are updated on demand: a change in this repository only reaches a project when you ask for it.
 
-## Ready-made prompt
-
-Open the agent in the target project and send this, replacing `<path>` with the location of the `agentic-workflow` folder:
-
-> Read `<path>/update.md` and update this project. Before changing any file, show me what changed and what conflicts.
-
 ## Version record
 
 The last line of each project's `AGENTS.md` holds the `agentic-workflow` commit that was applied:
@@ -20,13 +14,15 @@ It lets the agent tell what changed here from what the project customized.
 
 ## Procedure for the agent
 
-In the commands below, `<path>` is the `agentic-workflow` folder itself.
+In the commands below, `<path>` is the `agentic-workflow` folder.
 
 1. **Read the record** in the project's `AGENTS.md`. If there is none, or the commit no longer exists, follow [apply.md](apply.md).
 2. **Check that `agentic-workflow` has no uncommitted changes:** `git -C <path> status --short`. If it does, tell the user, because those changes are not part of any commit.
 3. **See what changed** since the recorded version:
    - reasons: `git -C <path> log <commit>..HEAD -- templates practices`
    - content: `git -C <path> diff <commit>..HEAD -- templates practices`
+
+   If nothing changed, say that the project is up to date and stop.
 4. **Classify each change:**
 
    | Situation in the project | What to propose |

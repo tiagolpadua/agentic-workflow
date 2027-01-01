@@ -1,12 +1,19 @@
-# Verification
+# Verification and hooks
 
 ## Rule
 
 The project has a single command that checks everything. The agent runs it before considering a change done.
 
+Every project also has two Git hooks:
+
+- **Pre-commit, light:** takes a few seconds and only looks at staged files.
+- **Pre-push, full:** runs the single command and blocks the push if it fails.
+
 ## Why
 
 With a single command, "done" means the same thing to the agent, to you and to CI. If each one runs its own list, the lists drift apart and the error only shows up in CI.
+
+The hooks have different weights because commits are frequent and pushes are not. A slow pre-commit discourages small commits and invites skipping the hook.
 
 ## Where each check runs
 
@@ -34,6 +41,8 @@ In CI, after installing the dependencies, the verification step is just `npm run
 
 ## Watch out for
 
+- Do not bypass the hooks with `--no-verify`. If a hook fails, fix the cause.
+- Hooks must be installed by the project's normal setup, such as the `prepare` script with Husky. A hook that depends on a manual step ends up missing on some machine.
 - The verification command must not change files: use `format:check`, not `format`.
 - Lint warnings must cause a failure (`--max-warnings 0` in ESLint). Otherwise they pile up.
 - Browser tests against the production build need the build to run first.
