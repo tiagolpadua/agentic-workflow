@@ -6,6 +6,13 @@ What is still open about this repository. Resolved items are removed from this f
 
 The procedures have never been run from start to finish in a real project. Align `zzlink_web`, which is already close, and then a project with a different stack and no `AGENTS.md`. Record here what was unclear.
 
+Agents that only went as far as the proposal, in small sample projects, already found these points:
+
+- `update.md` reads only the new entries but ends with the full checklist. It does not say when to propose older items that the project lacks and never recorded as deviations.
+- Step 1 of the `2.0.0` changelog entry creates `dev`, and does not cover a project where `dev` already exists.
+- `apply.md` does not say what to do when the repository does not show whether the project is in production.
+- `stacks/javascript.md` does not cover coverage with `node:test`, nor the type check in plain JavaScript.
+
 ## Release through pull requests
 
 While the practices change often, releases are merged locally. When they settle, go back to pull requests from `dev` to `main`:
