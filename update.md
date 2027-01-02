@@ -39,7 +39,7 @@ It is a visible section, and not an HTML comment, because some agents remove com
    | The rule is different, with no recorded deviation | Show both versions and ask |
    | It does not apply | Leave it out and say so |
 
-5. **Present the proposal** and wait for approval.
-6. **Apply** what was approved, including the setup, following the light track of the project's `AGENTS.md`. If the verification changed, [prove that it fails](practices/verification.md#prove-that-it-fails) again.
+5. **Present the proposal** and wait for approval. If an entry changes the workflow, look for rules in the project's `README.md` and other documents that would contradict it, and include them.
+6. **Apply** what was approved. First check the branches, recent commits and worktrees again, because another session may have changed the project since the proposal. If that affects what was approved, show the difference and ask. Then make the changes, including the setup, following the light track of the project's `AGENTS.md`. If the verification changed, [prove that it fails](practices/verification.md#prove-that-it-fails) again.
 7. **Update the record** with `<latest>` without the `v`, and add what was declined to the deviations, with the reason.
 8. **Go through the checklist** in [apply.md](apply.md#checklist), integrate, and report the result.
