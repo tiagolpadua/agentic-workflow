@@ -34,9 +34,9 @@ The **templates** hold the text that goes into the projects, where they lose the
 
 Open an AI agent in the project you want to align and ask, in any language:
 
-> Align this project's practices with `<path to agentic-workflow>`
+> Align this project's practices with <https://github.com/tiagolpadua/agentic-workflow>
 
-The same request works the first time and every time after that.
+The same request works the first time and every time after that. The path of a local clone also works in place of the URL.
 
 ## If you are an agent asked to align a project
 
@@ -44,7 +44,15 @@ The project to change is the one you were opened in, not this repository.
 
 ### Get the published version
 
-Projects only receive published versions, and the branch checked out in this repository may have unpublished work. So get a copy of the latest version first:
+Projects only receive published versions, and the branch checked out in this repository may have unpublished work. So get a copy of the latest version first.
+
+If you were given a URL, clone it into `<path>`, a new temporary folder outside the project. The clone needs the full history, because updates compare versions. If it fails, stop and tell the user.
+
+```bash
+git clone --bare <url> <path>
+```
+
+Then, with the URL or with a local path:
 
 ```bash
 git -C <path> fetch --tags origin
@@ -53,7 +61,7 @@ mkdir -p <source>
 git -C <path> archive <latest> | tar -x -C <source>
 ```
 
-- `<path>` is the `agentic-workflow` folder.
+- `<path>` is the `agentic-workflow` folder, or its temporary clone.
 - `<latest>` is the tag of the latest version, such as `v1.1.0`.
 - `<source>` is a new temporary folder, outside both repositories.
 

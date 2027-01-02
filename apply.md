@@ -4,7 +4,7 @@ For a new or existing project whose `AGENTS.md` has no "Agentic workflow" sectio
 
 ## Procedure for the agent
 
-`<path>` is the `agentic-workflow` folder, `<latest>` is the tag of its latest version and `<source>` is the temporary folder with a copy of that version. See [Get the published version](README.md#get-the-published-version).
+`<path>` is the `agentic-workflow` folder or its temporary clone, `<latest>` is the tag of its latest version and `<source>` is the temporary folder with a copy of that version. See [Get the published version](README.md#get-the-published-version).
 
 ### Propose
 

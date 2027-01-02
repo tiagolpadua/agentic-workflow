@@ -18,7 +18,7 @@ It is a visible section, and not an HTML comment, because some agents remove com
 
 ## Procedure for the agent
 
-`<path>` is the `agentic-workflow` folder, `<latest>` is the tag of its latest version and `<source>` is the temporary folder with a copy of that version. See [Get the published version](README.md#get-the-published-version).
+`<path>` is the `agentic-workflow` folder or its temporary clone, `<latest>` is the tag of its latest version and `<source>` is the temporary folder with a copy of that version. See [Get the published version](README.md#get-the-published-version).
 
 1. **Read the record** in the project's `AGENTS.md`. It has a version or, in projects aligned before the versions existed, a commit. Below, `<old>` is the tag of that version, such as `v1.0.0`, or that commit.
    - If there is no record, follow [apply.md](apply.md).
