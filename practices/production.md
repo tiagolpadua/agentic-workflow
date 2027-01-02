@@ -47,6 +47,19 @@ on:
 
 A deployment workflow may run on pushes to `main`, which happen when the pull request is merged. If possible, protect `main` in the repository settings, so that it requires a pull request and passing checks.
 
+#### Deployment that does not wait for CI
+
+Some hosting services watch the repository and publish every new commit in `main` by themselves, without looking at CI. Cloudflare Pages does this in `zzlink_web`. A merge with failing checks, or a push to `main` by mistake, goes straight to production.
+
+In this case, the protection is the only thing between a mistake and production, so propose it to the user as part of the setup:
+
+- require a pull request, with no mandatory approvals if only one person maintains the project;
+- require the CI check that runs the verification;
+- apply the rules to administrators too, because the agent usually works with the user's credentials;
+- block force pushes and deletion.
+
+If the repository or its plan does not allow protection, the rule in `AGENTS.md` is the only barrier. Tell the user.
+
 ### Local merge
 
 If there is a remote, protect `main` from force pushes and deletion, when the service allows it. Do not require a pull request or checks, because they would block the push.

@@ -6,6 +6,18 @@ What changed for the projects in each version, and what to do in a project that 
 - **Minor** (`1.1.0`): there is something new to apply.
 - **Major** (`2.0.0`): a rule already adopted changed or was removed.
 
+## Unreleased
+
+### Protection of `main` when the deployment does not wait for CI
+
+Some hosting services publish every commit in `main` without looking at CI, so a merge with failing checks goes straight to production. See [Deployment that does not wait for CI](practices/production.md#deployment-that-does-not-wait-for-ci).
+
+In each project that reaches `main` through a pull request:
+
+1. Find out whether the deployment waits for CI. If it does, there is nothing to do.
+2. If it does not, add to the step of "Integration with `main`" that waits for CI that the deployment does not wait for it, and never to merge while it is pending or failing.
+3. Propose protecting `main` to the user, with the settings in the practice. It changes the remote repository, so do it only with their approval.
+
 ## 2.0.1 (2027-01-01)
 
 ### Alignment from GitHub
