@@ -6,7 +6,7 @@ What changed for the projects in each version, and what to do in a project that 
 - **Minor** (`1.1.0`): there is something new to apply.
 - **Major** (`2.0.0`): a rule already adopted changed or was removed.
 
-## Unreleased
+## 2.0.1 (2027-01-01)
 
 ### Alignment from GitHub
 
