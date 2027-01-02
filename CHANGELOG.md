@@ -6,7 +6,7 @@ What changed for the projects in each version, and what to do in a project that 
 - **Minor** (`1.1.0`): there is something new to apply.
 - **Major** (`2.0.0`): a rule already adopted changed or was removed.
 
-## Unreleased
+## 2.1.0 (2027-01-01)
 
 ### Protection of `main` when the deployment does not wait for CI
 
