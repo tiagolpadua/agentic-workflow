@@ -8,7 +8,7 @@
 
 **Tech Stack:** Markdown and Git.
 
-**Spec:** [2027-01-01-github-distribution-design.md](../specs/2027-01-01-github-distribution-design.md)
+**Spec:** [2027-01-01-github-distribution-design.md](../../specs/archived/2027-01-01-github-distribution-design.md)
 
 ## Global Constraints
 
@@ -30,21 +30,21 @@
 
 **Files:** Modify `README.md`, `apply.md`, `update.md`.
 
-- [ ] In "How to use", the request shows the GitHub URL, with the local path as the alternative.
-- [ ] In "Get the published version", a first step for a URL: `git clone --bare <url> <path>`, with `<path>` as a new temporary folder. If it fails, stop and tell the user.
-- [ ] `apply.md` and `update.md` describe `<path>` as the folder or its temporary clone.
-- [ ] `npm run verify` passes. Commit.
+- [x] In "How to use", the request shows the GitHub URL, with the local path as the alternative.
+- [x] In "Get the published version", a first step for a URL: `git clone --bare <url> <path>`, with `<path>` as a new temporary folder. If it fails, stop and tell the user.
+- [x] `apply.md` and `update.md` describe `<path>` as the folder or its temporary clone.
+- [x] `npm run verify` passes. Commit.
 
 ### Task 2: The skill
 
 **Files:** Create `skills/align-practices/SKILL.md`. Modify `README.md` (installation and table), `AGENTS.md` ("Layout") and `CHANGELOG.md` (`## Unreleased`, with nothing to do in the projects).
 
-- [ ] Run an agent with only the URL in a sample project, and record what goes wrong.
-- [ ] Write the skill: stop in `agentic-workflow` itself, clone, read `README.md` from the latest tag and follow "If you are an agent asked to align a project".
-- [ ] Run an agent with the skill in an equal project, against a local copy of the repository with this work tagged. It reads only the tagged version, follows `apply.md`, and changes nothing before approval.
-- [ ] `npx skills add <worktree> --list` shows `align-practices`.
-- [ ] `npm run verify` passes. Commit.
+- [x] Run an agent with only the URL in a sample project, and record what goes wrong.
+- [x] Write the skill: stop in `agentic-workflow` itself, clone, read `README.md` from the latest tag and follow "If you are an agent asked to align a project".
+- [x] Run an agent with the skill in an equal project, against a local copy of the repository with this work tagged. It reads only the tagged version, follows `apply.md`, and changes nothing before approval.
+- [x] `npx skills add <worktree> --list` shows `align-practices`.
+- [x] `npm run verify` passes. Commit.
 
 ### Task 3: Finish
 
-- [ ] Compare the result with the spec, archive both documents, run `npm run verify` and commit.
+- [x] Compare the result with the spec, archive both documents, run `npm run verify` and commit.
