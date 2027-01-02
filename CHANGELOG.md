@@ -6,6 +6,14 @@ What changed for the projects in each version, and what to do in a project that 
 - **Minor** (`1.1.0`): there is something new to apply.
 - **Major** (`2.0.0`): a rule already adopted changed or was removed.
 
+## Unreleased
+
+### Alignment from GitHub
+
+The alignment can be requested with the GitHub URL or with the `align-practices` skill, without a local clone. See [How to use](README.md#how-to-use).
+
+Nothing to do in the projects.
+
 ## 2.0.0 (2027-01-01)
 
 ### Two paths to `main`

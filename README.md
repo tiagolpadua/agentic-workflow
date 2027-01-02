@@ -22,6 +22,7 @@ The first version was extracted from the `AGENTS.md` of the `zzlink_web` project
 | [stacks/python.md](stacks/python.md) | Suggested tools for Python |
 | [stacks/java.md](stacks/java.md) | Suggested tools for Java |
 | [stacks/flutter.md](stacks/flutter.md) | Suggested tools for Flutter |
+| [skills/align-practices/SKILL.md](skills/align-practices/SKILL.md) | A shortcut that gets the latest version and starts the alignment |
 | [apply.md](apply.md) | How to bring all of this to a new or existing project |
 | [update.md](update.md) | How to bring changes to a project that already uses the practices |
 | [CHANGELOG.md](CHANGELOG.md) | What changed for the projects in each version, used by the updates |
@@ -38,13 +39,25 @@ Open an AI agent in the project you want to align and ask, in any language:
 
 The same request works the first time and every time after that. The path of a local clone also works in place of the URL.
 
+### With a skill
+
+In agents that support skills, install the `align-practices` skill once per machine:
+
+```bash
+npx skills add tiagolpadua/agentic-workflow --skill align-practices -g
+```
+
+Then ask for the alignment without the URL, or use `/align-practices` in Claude Code. The skill always gets the latest published version, so it does not need to be updated with each release.
+
+The [`skills`](https://github.com/vercel-labs/skills) tool is not part of this repository. It needs Node 22.20 or later, and sends anonymous telemetry unless `DISABLE_TELEMETRY=1` is set. Without it, copy the `skills/align-practices` folder to the skills folder of your agent, which is `~/.claude/skills/` in Claude Code.
+
 ## If you are an agent asked to align a project
 
 The project to change is the one you were opened in, not this repository.
 
 ### Get the published version
 
-Projects only receive published versions, and the branch checked out in this repository may have unpublished work. So get a copy of the latest version first.
+Projects only receive published versions, and the default branch or a local clone may have unpublished work. So get a copy of the latest version first.
 
 If you were given a URL, clone it into `<path>`, a new temporary folder outside the project. The clone needs the full history, because updates compare versions. If it fails, stop and tell the user.
 

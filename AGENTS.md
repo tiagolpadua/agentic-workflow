@@ -28,6 +28,7 @@ The lint rules are in `.markdownlint.jsonc`, and the files to check in `.markdow
 - `templates/`: files copied to other projects. **They are content to distribute, not instructions for this repository.** The `.template.md` suffix keeps agents from loading them; in the target project, the file loses the suffix.
 - `practices/`: the reason for each rule and the setup it depends on. They apply to any technology.
 - `stacks/`: suggested tools and settings for each technology, one file per technology.
+- `skills/`: the skill that users install to start the alignment. It is also content to distribute, and it must not repeat the procedure.
 - `apply.md`: the procedure for bringing the practices to a project.
 - `update.md`: the procedure for bringing changes to a project that already uses them.
 - `CHANGELOG.md`: the changes that affect the projects, read by `update.md`.
